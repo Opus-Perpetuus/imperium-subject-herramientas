@@ -102,13 +102,26 @@ export const TIPOS_AGREGADO = {
 export type TipoAgregado = keyof typeof TIPOS_AGREGADO;
 
 /** `"suma:pagado"` → suma sobre `pagado`; `null` si no es una referencia agregada. */
-export function parsear_agregado(clave: string): { tipo: TipoAgregado; campo: string } | null {
+export function parsear_agregado(clave: string): Readonly<{ tipo: TipoAgregado; campo: string }> | null {
+  let r = CACHE_AGREGADOS.get(clave);
+  if (r === undefined) {
+    if (CACHE_AGREGADOS.size >= MAX_CACHE_CLAVES) CACHE_AGREGADOS.clear();
+    CACHE_AGREGADOS.set(clave, (r = leer_agregado(clave)));
+  }
+  return r;
+}
+
+/** Se lee una vez por clave: el motor la pregunta por cada celda de cada registro. */
+const CACHE_AGREGADOS = new Map<string, Readonly<{ tipo: TipoAgregado; campo: string }> | null>();
+const MAX_CACHE_CLAVES = 5000;
+
+function leer_agregado(clave: string): Readonly<{ tipo: TipoAgregado; campo: string }> | null {
   const dos_puntos = clave.indexOf(":");
   if (dos_puntos <= 0) return null;
   const prefijo = clave.slice(0, dos_puntos).trim().toLowerCase();
   if (!Object.hasOwn(TIPOS_AGREGADO, prefijo)) return null;
   const campo = clave.slice(dos_puntos + 1).trim();
-  return campo ? { tipo: prefijo as TipoAgregado, campo } : null;
+  return campo ? Object.freeze({ tipo: prefijo as TipoAgregado, campo }) : null;
 }
 
 export function ref_agregado(tipo: TipoAgregado, campo: string): string {
@@ -144,6 +157,19 @@ export function numero_a_texto(n: number): string {
 
 /** Número de un texto (acepta coma decimal) o `null` si no lo es. */
 export function texto_a_numero(raw: string): number | null {
+  // Lo común en una tabla («12», «-3.5», «.5»): solo dígitos, signo al inicio y un punto;
+  // se convierte sin recortar ni reemplazar (#510). Lo demás va por el camino general.
+  const n = raw.length;
+  let i = n > 0 && (raw.charCodeAt(0) === 43 || raw.charCodeAt(0) === 45) ? 1 : 0;
+  let digitos = 0;
+  let puntos = 0;
+  for (; i < n; i++) {
+    const c = raw.charCodeAt(i);
+    if (c >= 48 && c <= 57) digitos++;
+    else if (c === 46 && puntos === 0) puntos++;
+    else break;
+  }
+  if (i === n && digitos > 0) return Number(raw);
   const t = raw.trim().replace(/,/g, ".");
   return NUMERO.test(t) ? Number(t) : null;
 }
@@ -329,9 +355,17 @@ export function referencias(formula: string): Referencias {
 }
 
 /** Claves de la tabla propia que aparecen en la fórmula (también las agregadas `suma:x`). */
-export function claves_referenciadas(formula: string): Set<string> {
-  return referencias(formula).propias;
+export function claves_referenciadas(formula: string): ReadonlySet<string> {
+  let r = CACHE_PROPIAS.get(formula);
+  if (r === undefined) {
+    if (CACHE_PROPIAS.size >= MAX_CACHE_CLAVES) CACHE_PROPIAS.clear();
+    CACHE_PROPIAS.set(formula, (r = referencias(formula).propias));
+  }
+  return r;
 }
+
+/** El orden de los calculados se pide por registro: la lectura léxica de cada fórmula se hace una vez (#510). */
+const CACHE_PROPIAS = new Map<string, ReadonlySet<string>>();
 
 /** `actual:x` → `{ clave: "x", actual: true }`. */
 export function sin_actual(clave: string): { clave: string; actual: boolean } {
