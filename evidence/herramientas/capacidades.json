@@ -1,0 +1,311 @@
+{
+  "id": "subject-herramientas.capacidades",
+  "ruta": "GET /herr-utilidades/capacidades",
+  "esperado": "200 y `data` con las 7 claves por entrada",
+  "muta": "no",
+  "via": "núcleo /api/m (sesión interna semilla)",
+  "status": 200,
+  "ms": 7,
+  "body": {
+    "data": [
+      {
+        "id": "utilidades.markdown",
+        "herramienta": "Utilidades",
+        "metodo": "POST",
+        "ruta": "/herr-utilidades/markdown",
+        "entrada": "{texto, sanear?: boolean = true}",
+        "salida": "{html, ast, encabezados: [{nivel, texto, ancla}], etiquetas: string[]}",
+        "descripcion": "Markdown → HTML saneado, árbol, índice de encabezados y etiquetas."
+      },
+      {
+        "id": "utilidades.formula",
+        "herramienta": "Utilidades",
+        "metodo": "POST",
+        "ruta": "/herr-utilidades/formula",
+        "entrada": "{formula, valores?: {clave: valor}, filas?: [{clave: valor}]}",
+        "salida": "{ok, valor, texto} | {ok: false, error}",
+        "descripcion": "Evaluar una fórmula del motor de Tablas ({clave}, funciones, sumasi/cuentasi… sobre `filas`)."
+      },
+      {
+        "id": "utilidades.geo.distancia",
+        "herramienta": "Utilidades",
+        "metodo": "POST",
+        "ruta": "/herr-utilidades/geo/distancia",
+        "entrada": "{desde: {lat, lon}, hasta: {lat, lon}}",
+        "salida": "{metros}",
+        "descripcion": "Distancia geodésica (haversine) entre dos puntos."
+      },
+      {
+        "id": "utilidades.geo.enlaces",
+        "herramienta": "Utilidades",
+        "metodo": "POST",
+        "ruta": "/herr-utilidades/geo/enlaces",
+        "entrada": "{lat, lon, etiqueta?}",
+        "salida": "{ver, como_llegar, geo}",
+        "descripcion": "Enlaces a mapas (ver, cómo llegar en moto, geo:) para un punto, sin clave de API."
+      },
+      {
+        "id": "utilidades.rutas.analizar",
+        "herramienta": "Utilidades",
+        "metodo": "POST",
+        "ruta": "/herr-utilidades/rutas/analizar",
+        "entrada": "{puntos: [{t, lat, lon, acc?, spd?}], ajustes?}",
+        "salida": "informe {distancia_m, paradas, …}",
+        "descripcion": "Analizar una traza GPS: distancia en movimiento, paradas y velocidades."
+      },
+      {
+        "id": "utilidades.capacidades",
+        "herramienta": "Utilidades",
+        "metodo": "GET",
+        "ruta": "/herr-utilidades/capacidades",
+        "entrada": "—",
+        "salida": "Capacidad[]",
+        "descripcion": "Esta lista."
+      },
+      {
+        "id": "utilidades.salud",
+        "herramienta": "Utilidades",
+        "metodo": "GET",
+        "ruta": "/herr-utilidades/salud",
+        "entrada": "—",
+        "salida": "{ok, version}",
+        "descripcion": "Comprobar que la app responde y con qué versión."
+      },
+      {
+        "id": "tablas.plantillas",
+        "herramienta": "Tablas personalizadas",
+        "metodo": "GET",
+        "ruta": "/herr-tablas/plantillas",
+        "entrada": "—",
+        "salida": "plantillas",
+        "descripcion": "Plantillas de tabla listas para usar."
+      },
+      {
+        "id": "tablas.desde-plantilla",
+        "herramienta": "Tablas personalizadas",
+        "metodo": "POST",
+        "ruta": "/herr-tablas/desde-plantilla",
+        "entrada": "{plantilla}",
+        "salida": "tabla creada",
+        "descripcion": "Crear una tabla a partir de una plantilla."
+      },
+      {
+        "id": "tablas.resumen",
+        "herramienta": "Tablas personalizadas",
+        "metodo": "GET",
+        "ruta": "/herr-tablas/:id/resumen",
+        "entrada": "—",
+        "salida": "agregados",
+        "descripcion": "Agregados y resúmenes de la tabla."
+      },
+      {
+        "id": "tablas.cerrar",
+        "herramienta": "Tablas personalizadas",
+        "metodo": "POST",
+        "ruta": "/herr-tablas/:id/cerrar",
+        "entrada": "—",
+        "salida": "cierre",
+        "descripcion": "Cierre: archiva las filas en herr-cierres y vacía la tabla."
+      },
+      {
+        "id": "tablas.buscar",
+        "herramienta": "Tablas personalizadas",
+        "metodo": "POST",
+        "ruta": "/herr-tablas/:id/buscar",
+        "entrada": "{q}",
+        "salida": "registros",
+        "descripcion": "Búsqueda por prefijos sobre los registros."
+      },
+      {
+        "id": "reparto.jornada-activa",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "GET",
+        "ruta": "/herr-jornadas/activa",
+        "entrada": "—",
+        "salida": "jornada | null",
+        "descripcion": "Jornada de reparto en curso."
+      },
+      {
+        "id": "reparto.jornada-iniciar",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-jornadas/iniciar",
+        "entrada": "{vehiculo_id}",
+        "salida": "jornada",
+        "descripcion": "Iniciar una jornada de reparto."
+      },
+      {
+        "id": "reparto.jornada-terminar",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-jornadas/:id/terminar",
+        "entrada": "—",
+        "salida": "jornada",
+        "descripcion": "Terminar la jornada."
+      },
+      {
+        "id": "reparto.jornada-cambiar-vehiculo",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-jornadas/:id/cambiar-vehiculo",
+        "entrada": "{vehiculo_id}",
+        "salida": "jornada",
+        "descripcion": "Cambiar el vehículo de la jornada."
+      },
+      {
+        "id": "reparto.liquidacion",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "GET",
+        "ruta": "/herr-jornadas/:id/liquidacion",
+        "entrada": "—",
+        "salida": "vista previa",
+        "descripcion": "Vista previa de la entrega de cobros."
+      },
+      {
+        "id": "reparto.liquidar",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-jornadas/:id/liquidar",
+        "entrada": "—",
+        "salida": "liquidación",
+        "descripcion": "Confirmar la entrega de cobros."
+      },
+      {
+        "id": "reparto.cotizar",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-pedidos/cotizar",
+        "entrada": "{productos}",
+        "salida": "{total}",
+        "descripcion": "Precio automático de un pedido desde el catálogo."
+      },
+      {
+        "id": "reparto.surtir",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-pedidos/:id/surtir",
+        "entrada": "—",
+        "salida": "pedido",
+        "descripcion": "Marcar el pedido como surtido."
+      },
+      {
+        "id": "reparto.en-ruta",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-pedidos/:id/en-ruta",
+        "entrada": "—",
+        "salida": "pedido",
+        "descripcion": "Marcar el pedido en ruta."
+      },
+      {
+        "id": "reparto.entregar",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-pedidos/:id/entregar",
+        "entrada": "—",
+        "salida": "pedido",
+        "descripcion": "Marcar el pedido como entregado."
+      },
+      {
+        "id": "reparto.emparejar-domicilio",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-domicilios/emparejar",
+        "entrada": "{lat, lon}",
+        "salida": "domicilio | candidatos",
+        "descripcion": "Domicilio más cercano (o candidatos si es ambiguo)."
+      },
+      {
+        "id": "reparto.tanques",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "GET",
+        "ruta": "/herr-vehiculos/tanques",
+        "entrada": "—",
+        "salida": "tanques por modelo",
+        "descripcion": "Catálogo de tanques por modelo de vehículo."
+      },
+      {
+        "id": "reparto.ruta-puntos",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "POST",
+        "ruta": "/herr-rutas/:id/puntos",
+        "entrada": "{puntos: [{lat, lon, hora}]}",
+        "salida": "—",
+        "descripcion": "Ingesta de puntos GPS (desde Android)."
+      },
+      {
+        "id": "reparto.ruta-informe",
+        "herramienta": "Reparto a domicilio",
+        "metodo": "GET",
+        "ruta": "/herr-rutas/:id/informe",
+        "entrada": "—",
+        "salida": "informe de paradas",
+        "descripcion": "Informe de paradas de una ruta."
+      },
+      {
+        "id": "telefono.activa",
+        "herramienta": "Teléfono",
+        "metodo": "GET",
+        "ruta": "/herr-telefono/activa",
+        "entrada": "—",
+        "salida": "configuración activa",
+        "descripcion": "Reglas vigentes del contestador."
+      },
+      {
+        "id": "telefono.decidir",
+        "herramienta": "Teléfono",
+        "metodo": "POST",
+        "ruta": "/herr-telefono/decidir",
+        "entrada": "{numero}",
+        "salida": "{accion}",
+        "descripcion": "Qué hacer con una llamada entrante (contestar, rechazar, silenciar)."
+      },
+      {
+        "id": "telefono.llamadas",
+        "herramienta": "Teléfono",
+        "metodo": "POST",
+        "ruta": "/herr-telefono/llamadas",
+        "entrada": "{llamada}",
+        "salida": "registro",
+        "descripcion": "Registrar una llamada."
+      },
+      {
+        "id": "voz.interpretar",
+        "herramienta": "Asistente de voz",
+        "metodo": "POST",
+        "ruta": "/herr-voz/interpretar",
+        "entrada": "{texto}",
+        "salida": "{intencion, datos}",
+        "descripcion": "Texto en español → intención + datos."
+      },
+      {
+        "id": "voz.ejecutar",
+        "herramienta": "Asistente de voz",
+        "metodo": "POST",
+        "ruta": "/herr-voz/ejecutar",
+        "entrada": "{intencion, datos}",
+        "salida": "resultado",
+        "descripcion": "Ejecutar una intención sobre Reparto."
+      },
+      {
+        "id": "agenda.rango",
+        "herramienta": "Agenda",
+        "metodo": "GET",
+        "ruta": "/herr-agenda/rango",
+        "entrada": "?desde&hasta",
+        "salida": "eventos",
+        "descripcion": "Eventos entre dos fechas."
+      },
+      {
+        "id": "agenda.recordatorios",
+        "herramienta": "Agenda",
+        "metodo": "GET",
+        "ruta": "/herr-agenda/recordatorios",
+        "entrada": "?desde&hasta (AAAA-MM-DD o ISO; sin desde = ahora)",
+        "salida": "recordatorios",
+        "descripcion": "Avisos pendientes que suenan dentro del rango."
+      }
+    ]
+  },
+  "sin_sesion_status": 401
+}

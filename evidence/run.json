@@ -1,0 +1,10 @@
+{
+  "feature": "herramientas",
+  "action": "Launch con bun run local del commit 59c0850 contra el núcleo del stack de pruebas (127.0.0.1:3191) en :3222; Doctor (GET /health y /manifest de la app); Drive de las filas de solo lectura del mapa de features/herramientas.md; Cleanup con SIGTERM a dev-local",
+  "result": "Doctor pasa (health ok/ready, technicalId subject-herramientas). subject-herramientas.capacidades GET /herr-utilidades/capacidades vía núcleo /api/m (sesión interna semilla): HTTP 200 (sin sesión HTTP 401); subject-herramientas.salud GET /herr-utilidades/salud vía núcleo /api/m (sesión interna semilla): HTTP 200 (sin sesión HTTP 401). Pasa.",
+  "artifacts": [
+    "evidence/herramientas/doctor.json",
+    "evidence/herramientas/capacidades.json",
+    "evidence/herramientas/salud.json"
+  ]
+}
