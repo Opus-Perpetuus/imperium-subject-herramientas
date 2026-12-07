@@ -263,6 +263,30 @@ export function valores_resumen(
   }));
 }
 
+/** Por vista (`compartido`), tabla y filas: un `{suma:x}` se calcula una vez, no una por registro (#510). */
+const AGREGADOS = new WeakMap<object, WeakMap<Registro[], WeakMap<TablaSpec, Map<string, number>>>>();
+
+function agregados_de(contexto: ContextoCalculo, spec: TablaSpec, filas: Registro[]): Map<string, number> {
+  const compartido = contexto.compartido;
+  if (!compartido) return new Map();
+  let por_filas = AGREGADOS.get(compartido);
+  if (!por_filas) {
+    por_filas = new WeakMap();
+    AGREGADOS.set(compartido, por_filas);
+  }
+  let por_spec = por_filas.get(filas);
+  if (!por_spec) {
+    por_spec = new WeakMap();
+    por_filas.set(filas, por_spec);
+  }
+  let m = por_spec.get(spec);
+  if (!m) {
+    m = new Map();
+    por_spec.set(spec, m);
+  }
+  return m;
+}
+
 /** El mundo que ve una fórmula: el registro actual, los fijos, los agregados y un ámbito por fila. */
 function ambito_tabla(
   spec: TablaSpec,
@@ -272,7 +296,7 @@ function ambito_tabla(
   id?: string,
   perezosos?: Perezosos,
 ): Ambito {
-  const agregados = new Map<string, number>();
+  const agregados = agregados_de(contexto, spec, filas);
   const propia: TablaCargada = { spec, filas };
   const ambito: Ambito = {
     valor(clave) {

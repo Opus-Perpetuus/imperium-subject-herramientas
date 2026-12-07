@@ -887,6 +887,160 @@ function operar(op: string, izq: Valor, der: Valor): Valor {
   }
 }
 
+// #region Índice de igualdad (#510)
+
+/** Sin funciones de filas dentro: se evalúa igual en cualquier fila, sin profundidad. */
+function sin_filas(n: Nodo): boolean {
+  switch (n.t) {
+    case "valor": case "ref": return true;
+    case "neg": return sin_filas(n.a);
+    case "op": case "y": case "o": return sin_filas(n.a) && sin_filas(n.b);
+    case "si": return sin_filas(n.c) && sin_filas(n.a) && sin_filas(n.b);
+    case "fn": return n.args.every(sin_filas);
+    case "filas": return false;
+  }
+}
+
+/** Lee una columna de la fila (`{x}` sin `actual:`). */
+function lee_fila(n: Nodo): boolean {
+  switch (n.t) {
+    case "valor": return false;
+    case "ref": return !n.actual;
+    case "neg": return lee_fila(n.a);
+    case "op": case "y": case "o": return lee_fila(n.a) || lee_fila(n.b);
+    case "si": return lee_fila(n.c) || lee_fila(n.a) || lee_fila(n.b);
+    case "fn": return n.args.some(lee_fila);
+    case "filas": return true;
+  }
+}
+
+/** `{col} == {actual:x}` (y, si acaso, condiciones que solo leen la fila). */
+type Igualdad = { fila: Nodo; actual: Nodo; resto: Nodo[] };
+
+const IGUALDADES = new WeakMap<Nodo, Igualdad | null>();
+
+function igualdad_indexable(n: Extract<Nodo, { t: "filas" }>): Igualdad | null {
+  if (!n.condicion || (n.valor && usa_actual(n.valor))) return null;
+  if (IGUALDADES.has(n)) return IGUALDADES.get(n)!;
+  const partes: Nodo[] = [];
+  const aplanar = (x: Nodo): void => {
+    if (x.t === "y") {
+      aplanar(x.a);
+      aplanar(x.b);
+    } else partes.push(x);
+  };
+  aplanar(n.condicion);
+  let igualdad: Igualdad | null = null;
+  const resto: Nodo[] = [];
+  for (const c of partes) {
+    if (!sin_filas(c)) { igualdad = null; break; }
+    if (!usa_actual(c)) { resto.push(c); continue; }
+    if (igualdad || c.t !== "op" || c.op !== "==") { igualdad = null; break; }
+    if (!usa_actual(c.a) && !lee_fila(c.b)) igualdad = { fila: c.a, actual: c.b, resto };
+    else if (!usa_actual(c.b) && !lee_fila(c.a)) igualdad = { fila: c.b, actual: c.a, resto };
+    else break;
+  }
+  const r = igualdad && partes.filter((c) => usa_actual(c)).length === 1 ? igualdad : null;
+  IGUALDADES.set(n, r);
+  return r;
+}
+
+type Indice = {
+  filas: Ambito[];
+  /** Filas con clave numérica que pasan el resto, ordenadas por la clave. */
+  numeros: { v: number; i: number }[];
+  /** Clave en texto (minúsculas, sin espacios de sobra) → filas, separadas por si la clave es número. */
+  texto_num: Map<string, number[]>;
+  texto_no_num: Map<string, number[]>;
+  valores: (Valor | undefined)[];
+  /** Resultado por clave buscada: registros con la misma clave no vuelven a agregar sus filas. */
+  resultados: Map<string, Valor>;
+};
+
+/** Por vista (`compartido`) y por nodo: la otra tabla se recorre una vez, no una por registro. */
+const INDICES = new WeakMap<object, WeakMap<Nodo, Indice | null>>();
+
+function agregar_a(m: Map<string, number[]>, k: string, i: number): void {
+  const l = m.get(k);
+  if (l) l.push(i);
+  else m.set(k, [i]);
+}
+
+function construir_indice(filas: Ambito[], ig: Igualdad, hijo: Contexto): Indice | null {
+  const ind: Indice = { filas, numeros: [], texto_num: new Map(), texto_no_num: new Map(), valores: new Array(filas.length), resultados: new Map() };
+  for (let i = 0; i < filas.length; i++) {
+    const fila = filas[i]!;
+    if (!ig.resto.every((c) => es_verdadero(evaluar_nodo(c, fila, hijo)))) continue;
+    const clave = evaluar_nodo(ig.fila, fila, hijo);
+    const a = a_numero_o_null(clave);
+    const t = a_texto(clave).trim().toLowerCase();
+    if (a === null) agregar_a(ind.texto_no_num, t, i);
+    else {
+      // Infinito o NaN no se comparan como los demás números: mejor recorrer.
+      if (!Number.isFinite(a)) return null;
+      ind.numeros.push({ v: a, i });
+      agregar_a(ind.texto_num, t, i);
+    }
+  }
+  ind.numeros.sort((x, y) => x.v - y.v || x.i - y.i);
+  return ind;
+}
+
+/** Las filas que cumplen `clave == b`, en su orden original; `null` = recorrer. */
+function filas_iguales(ind: Indice, b: Valor): number[] | null {
+  const bn = a_numero_o_null(b);
+  if (bn !== null && !Number.isFinite(bn)) return null;
+  return filas_iguales_finito(ind, b);
+}
+
+function filas_iguales_finito(ind: Indice, b: Valor): number[] {
+  const bn = a_numero_o_null(b);
+  const bt = a_texto(b).trim().toLowerCase();
+  if (bn === null) return [...(ind.texto_num.get(bt) ?? []), ...(ind.texto_no_num.get(bt) ?? [])].sort((x, y) => x - y);
+  // numeros_iguales(a, bn) implica |a − bn| ≤ 1e-9·max(1,|bn|)/(1 − 1e-9): la ventana lo cubre.
+  const w = 2e-9 * Math.max(1, Math.abs(bn));
+  const nums = ind.numeros;
+  let lo = 0, hi = nums.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (nums[mid]!.v < bn - w) lo = mid + 1;
+    else hi = mid;
+  }
+  const out: number[] = [];
+  for (let k = lo; k < nums.length && nums[k]!.v <= bn + w; k++) if (numeros_iguales(nums[k]!.v, bn)) out.push(nums[k]!.i);
+  for (const i of ind.texto_no_num.get(bt) ?? []) out.push(i);
+  return out.sort((x, y) => x - y);
+}
+
+/** Las filas que cumplen la condición con índice, o `null` si esta función debe recorrerlas. */
+function filas_por_indice(n: Extract<Nodo, { t: "filas" }>, filas: Ambito[], ambito: Ambito, ctx: Contexto, hijo: Contexto): { orden: number[]; ind: Indice; clave: string } | null {
+  const compartido = ctx.raiz.compartido;
+  if (!compartido || n.sub !== null || ctx.profundidad !== 0 || filas.length === 0) return null;
+  const ig = igualdad_indexable(n);
+  if (!ig) return null;
+  let por_nodo = INDICES.get(compartido);
+  if (!por_nodo) {
+    por_nodo = new WeakMap();
+    INDICES.set(compartido, por_nodo);
+  }
+  let ind = por_nodo.get(n);
+  if (ind === undefined || (ind && ind.filas !== filas)) {
+    ind = construir_indice(filas, ig, hijo);
+    por_nodo.set(n, ind);
+  }
+  if (!ind) return null;
+  const b = evaluar_nodo(ig.actual, ambito, ctx);
+  const bn = a_numero_o_null(b);
+  // El texto va en la clave aunque sea número: `null` (0, "") y `0` (0, "0") no casan las mismas filas.
+  const bt = a_texto(b).trim().toLowerCase();
+  const clave = bn !== null ? `n:${bn}|${bt}` : `t:${bt}`;
+  if (ind.resultados.has(clave)) return { orden: [], ind, clave };
+  const orden = filas_iguales(ind, b);
+  return orden ? { orden, ind, clave } : null;
+}
+
+// #endregion
+
 /**
  * Recorre las filas (de la tabla propia o de otra) y agrega las que cumplen. Si el
  * resultado no depende del registro se guarda en `compartido`, así una vista de N
@@ -919,11 +1073,22 @@ function evaluar_filas(n: Extract<Nodo, { t: "filas" }>, ambito: Ambito, ctx: Co
   const textos: string[] = [];
   let cuenta = 0;
   let encontrado: Valor = null;
-  for (const fila of filas) {
-    if (n.condicion && !es_verdadero(evaluar_nodo(n.condicion, fila, hijo))) continue;
+  // `tabla_suma("T", {v}, {k} == {actual:k})`: con índice cada registro lee solo sus filas (lineal, no N×M).
+  const indexado = n.usa_actual ? filas_por_indice(n, filas, ambito, ctx, hijo) : null;
+  const memorizable = indexado !== null && !(n.separador && usa_actual(n.separador));
+  if (memorizable && indexado.ind.resultados.has(indexado.clave)) return indexado.ind.resultados.get(indexado.clave)!;
+  const total = indexado ? indexado.orden.length : filas.length;
+  for (let k = 0; k < total; k++) {
+    const i = indexado ? indexado.orden[k]! : k;
+    const fila = filas[i]!;
+    if (!indexado && n.condicion && !es_verdadero(evaluar_nodo(n.condicion, fila, hijo))) continue;
     cuenta++;
     if (!n.valor) continue;
-    const v = evaluar_nodo(n.valor, fila, hijo);
+    let v: Valor;
+    if (indexado) {
+      const guardado = indexado.ind.valores[i];
+      v = guardado !== undefined ? guardado : (indexado.ind.valores[i] = evaluar_nodo(n.valor, fila, hijo));
+    } else v = evaluar_nodo(n.valor, fila, hijo);
     if (n.agregacion === "buscar") {
       encontrado = v;
       break;
@@ -944,6 +1109,7 @@ function evaluar_filas(n: Extract<Nodo, { t: "filas" }>, ambito: Ambito, ctx: Co
     default: resultado = calcular_agregado(n.agregacion, numeros);
   }
   if (compartible && compartido && !(n.separador && usa_actual(n.separador))) compartido.set(n, resultado);
+  if (memorizable) indexado.ind.resultados.set(indexado.clave, resultado);
   return resultado;
 }
 
