@@ -9,7 +9,8 @@
     "test": "SUBJECT_AUTH=off KIRLET_AUTH=off bun test --max-concurrency 1",
     "manifest:emit": "bun run scripts/emit-manifest.ts",
     "docker:build": "docker build --build-context kit=./vendor/kit -t ghcr.io/opus-perpetuus/subject-herramientas:local .",
-    "local": "bun run scripts/dev-local.ts"
+    "local": "bun run scripts/dev-local.ts",
+    "logo:coronium": "bun run scripts/coronium-logo.ts"
   },
   "dependencies": {
     "@opus-perpetuus/imperium-core-kit": "file:./vendor/kit",
