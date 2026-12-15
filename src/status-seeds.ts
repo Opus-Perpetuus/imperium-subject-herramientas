@@ -31,16 +31,16 @@ function seed(model_id: string, field_name: string, options: StatusOption[]): St
 
 /** Escrito en `iniciar_jornada` / `terminar_jornada` (servicios.ts). */
 export const JORNADA_ESTADO_OPTIONS: StatusOption[] = [
-  { value: "abierta", label: "Abierta", color: "#ffc107", icon: "fas fa-folder-open" },
-  { value: "cerrada", label: "Cerrada", color: "#198754", icon: "fas fa-check-circle" },
+  { value: "abierta", label: "Abierta", color: "#ffc107", icon: "folder2-open" },
+  { value: "cerrada", label: "Cerrada", color: "#198754", icon: "check-circle" },
 ];
 
 const PEDIDO_STATUS_META: Record<Estado, { color: string; icon: string }> = {
-  capturado: { color: "#0d6efd", icon: "fas fa-clipboard" },
-  surtido: { color: "#6610f2", icon: "fas fa-box" },
-  en_ruta: { color: "#fd7e14", icon: "fas fa-truck" },
-  entregado: { color: "#198754", icon: "fas fa-check" },
-  cobrado: { color: "#20c997", icon: "fas fa-coins" },
+  capturado: { color: "#0d6efd", icon: "clipboard" },
+  surtido: { color: "#6610f2", icon: "box" },
+  en_ruta: { color: "#fd7e14", icon: "truck" },
+  entregado: { color: "#198754", icon: "check" },
+  cobrado: { color: "#20c997", icon: "coin" },
 };
 
 /** Ciclo del pedido; `cobrado` lo escribe `liquidar` en servicios.ts. */

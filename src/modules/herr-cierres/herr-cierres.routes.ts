@@ -66,7 +66,7 @@ export const herr_cierres_module = define_module({
       pageId: "herramientas.herr-cierres",
       path: "herr-cierres",
       permission: "subject.herramientas.herr-cierres.read",
-      icon: "fa-box-archive",
+      icon: "archive",
     },
   ],
 });

@@ -74,7 +74,7 @@ export const herr_domicilios_module = define_module({
       pageId: "herramientas.herr-domicilios",
       path: "herr-domicilios",
       permission: "subject.herramientas.herr-domicilios.read",
-      icon: "fa-location-dot",
+      icon: "geo-alt",
     },
   ],
 });

@@ -312,7 +312,7 @@ export async function pagina_imprimir(data: Datos, spec: TablaSpec, params: URLS
           }),
           nodo("nox.input-hidden", { name: "q", value: q }),
           ...elegibles.map((f) => nodo("nox.input-checkbox", { name: `r_${f.id}`, label: nombre_de_fila(vista, f), value: false })),
-          boton("Generar", { icon: "fa-print" }),
+          boton("Generar", { icon: "printer" }),
         ],
       ),
     );
@@ -325,7 +325,7 @@ export async function pagina_imprimir(data: Datos, spec: TablaSpec, params: URLS
       );
     }
   }
-  hijos.push(nodo("nox.toolbar", {}, [boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "fa-arrow-left" })]));
+  hijos.push(nodo("nox.toolbar", {}, [boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "arrow-left" })]));
   return pagina(ID_TABLA, `Imprimir · ${spec.name}`, hijos);
 }
 
@@ -336,7 +336,7 @@ export async function pagina_impreso(data: Datos, spec: TablaSpec, params: URLSe
   if (!pedido) {
     hijos.push(
       nodo("nox.empty", { text: "Esta impresión ya no está", description: "Vuelve a elegir qué imprimir." }, [
-        boton("Elegir qué imprimir", { href: elegir(), icon: "fa-print" }),
+        boton("Elegir qué imprimir", { href: elegir(), icon: "printer" }),
       ]),
     );
     return pagina(ID_TABLA, `Imprimir · ${spec.name}`, hijos);
@@ -370,7 +370,7 @@ export async function pagina_impreso(data: Datos, spec: TablaSpec, params: URLSe
     const pdf = await pdf_de(hojas, nombre);
     hijos.push(
       nodo("nox.markdown-view", { content: `${resumen} · PDF listo.` }),
-      nodo("nox.html", { html: enlace_descarga(pdf, "application/pdf", nombre_archivo(nombre, "pdf"), "Descargar PDF", "fa-file-pdf") }),
+      nodo("nox.html", { html: enlace_descarga(pdf, "application/pdf", nombre_archivo(nombre, "pdf"), "Descargar PDF", "file-earmark-pdf") }),
     );
   } else {
     const pngs = await png_de(hojas.slice(0, MAX_HOJAS_PNG));
@@ -394,7 +394,7 @@ export async function pagina_impreso(data: Datos, spec: TablaSpec, params: URLSe
               "image/png",
               nombre_archivo(nombre, varias ? `hoja-${i + 1}.png` : "png"),
               varias ? `Descargar hoja ${i + 1}` : "Descargar imagen",
-              "fa-file-image",
+              "file-earmark-image",
             ),
           )
           .join(""),
@@ -404,8 +404,8 @@ export async function pagina_impreso(data: Datos, spec: TablaSpec, params: URLSe
   }
   hijos.push(
     nodo("nox.toolbar", {}, [
-      boton("Elegir otros", { href: elegir(pedido.q), icon: "fa-print" }),
-      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "fa-arrow-left" }),
+      boton("Elegir otros", { href: elegir(pedido.q), icon: "printer" }),
+      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "arrow-left" }),
     ]),
   );
   return pagina(ID_TABLA, `Imprimir · ${spec.name}`, hijos);

@@ -139,10 +139,10 @@ const dia: KirletPageDecl = {
             component: "nox.toolbar",
             props: {},
             children: [
-              boton("Anterior", `/internal/herr-agenda-dia?fecha=${dia_desplazado(fecha, -1)}`, "fa-chevron-left"),
-              boton("Siguiente", `/internal/herr-agenda-dia?fecha=${dia_desplazado(fecha, 1)}`, "fa-chevron-right"),
-              boton("Hoy", "/internal/herr-agenda-dia", "fa-calendar-day"),
-              boton("Todos los eventos", "/internal/herr-agenda", "fa-list"),
+              boton("Anterior", `/internal/herr-agenda-dia?fecha=${dia_desplazado(fecha, -1)}`, "chevron-left"),
+              boton("Siguiente", `/internal/herr-agenda-dia?fecha=${dia_desplazado(fecha, 1)}`, "chevron-right"),
+              boton("Hoy", "/internal/herr-agenda-dia", "calendar-day"),
+              boton("Todos los eventos", "/internal/herr-agenda", "list"),
             ],
           },
           rows.length

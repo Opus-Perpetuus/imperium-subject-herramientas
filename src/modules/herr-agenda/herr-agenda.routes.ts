@@ -111,7 +111,7 @@ export const herr_agenda_module = define_module({
       id: "herramientas-nav-agenda",
       label: "Agenda",
       order: 50,
-      icon: "fa-calendar",
+      icon: "calendar",
       children: [
         {
           id: "herramientas-herr-agenda",
@@ -120,7 +120,7 @@ export const herr_agenda_module = define_module({
           pageId: "herramientas.herr-agenda",
           path: "/herr-agenda",
           permission: "subject.herramientas.herr-agenda.read",
-          icon: "fa-calendar-days",
+          icon: "calendar3",
         },
         {
           id: "herramientas-herr-agenda-dia",
@@ -129,7 +129,7 @@ export const herr_agenda_module = define_module({
           pageId: "herramientas.herr-agenda-dia",
           path: "/herr-agenda-dia",
           permission: "subject.herramientas.herr-agenda.read",
-          icon: "fa-calendar-day",
+          icon: "calendar-day",
         },
       ],
     },

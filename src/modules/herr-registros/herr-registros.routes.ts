@@ -59,7 +59,7 @@ export const herr_registros_module = define_module({
       pageId: "herramientas.herr-registros",
       path: "herr-registros",
       permission: "subject.herramientas.herr-registros.read",
-      icon: "fa-list-ol",
+      icon: "list-ol",
     },
     {
       id: "herramientas.herr-registro",
@@ -68,7 +68,7 @@ export const herr_registros_module = define_module({
       pageId: "herramientas.herr-registro",
       path: "herr-registro",
       permission: "subject.herramientas.herr-registros.write",
-      icon: "fa-pen-to-square",
+      icon: "pencil-square",
     },
   ],
 });

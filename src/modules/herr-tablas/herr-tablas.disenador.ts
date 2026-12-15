@@ -131,9 +131,9 @@ export async function lista_de_tablas(data: Datos, tablas: DomainRow[]): Promise
         columnas: spec.campos.length,
         registros,
         acciones: [
-          { text: "Abrir", href: href_tabla(spec.id), icon: "fa-table" },
-          { text: "Capturar", href: href_captura(spec.id), icon: "fa-plus" },
-          { text: "Diseñar", href: href_tabla(spec.id, { modo: "disenar" }), icon: "fa-pen-ruler" },
+          { text: "Abrir", href: href_tabla(spec.id), icon: "table" },
+          { text: "Capturar", href: href_captura(spec.id), icon: "plus" },
+          { text: "Diseñar", href: href_tabla(spec.id, { modo: "disenar" }), icon: "rulers" },
         ],
       };
     }),
@@ -164,9 +164,9 @@ async function tarjeta_tabla(data: Datos, fila: DomainRow): Promise<NoxUiNode> {
   return nodo("nox.card", { title: spec.name }, [
     nodo("nox.markdown-view", { content: spec.description ? `${resumen}\n\n${spec.description}` : resumen }),
     nodo("nox.toolbar", {}, [
-      boton("Abrir", { href: href_tabla(spec.id), icon: "fa-table" }),
-      boton("Capturar", { href: href_captura(spec.id), icon: "fa-plus" }),
-      boton("Diseñar", { href: href_tabla(spec.id, { modo: "disenar" }), icon: "fa-pen-ruler", variant: "ghost" }),
+      boton("Abrir", { href: href_tabla(spec.id), icon: "table" }),
+      boton("Capturar", { href: href_captura(spec.id), icon: "plus" }),
+      boton("Diseñar", { href: href_tabla(spec.id, { modo: "disenar" }), icon: "rulers", variant: "ghost" }),
     ]),
   ]);
 }
@@ -206,7 +206,7 @@ export async function pagina_inicio(data: Datos, aviso: string, identity: Kirlet
             placeholder: "Fecha\nCliente\nMonto\n¿Pagado?\nCategoría: Comida, Transporte, Otro",
             help: "Una columna por renglón, por ejemplo: Fecha · Cliente · Monto · ¿Pagado? · Categoría: Comida, Transporte. El tipo se adivina por el nombre y «Nombre: a, b» crea una lista de opciones. Puedes dejarlo vacío y agregarlas después.",
           }),
-          boton("Crear tabla", { icon: "fa-plus" }),
+          boton("Crear tabla", { icon: "plus" }),
         ],
       ),
     ]),
@@ -228,7 +228,7 @@ export async function pagina_inicio(data: Datos, aviso: string, identity: Kirlet
             action: "api://herr-tablas/desde-plantilla",
             body: { plantilla_id: p.plantilla_id },
             then: `${ID_TABLA}?id={id}&modo=disenar&nuevo=1`,
-            icon: "fa-wand-magic-sparkles",
+            icon: "magic",
           }),
         ]),
       ),
@@ -313,12 +313,12 @@ function seccion_columnas(spec: TablaSpec, tablas: Map<string, TablaSpec>): NoxU
     celdas.push(
       nodo("nox.detail", { text: campo.etiqueta, items: detalle_columna(spec, campo, tablas) }, [
         nodo("nox.toolbar", {}, [
-          boton("Editar", { href: href_tabla(spec.id, { modo: "campo", campo: campo.clave }), icon: "fa-pen" }),
+          boton("Editar", { href: href_tabla(spec.id, { modo: "campo", campo: campo.clave }), icon: "pen" }),
           boton("Quitar", {
             method: "DELETE",
             action: `${base}/${campo.clave}`,
             confirm: `¿Quitar la columna «${campo.etiqueta}»? Lo ya capturado en ella deja de verse.`,
-            icon: "fa-trash",
+            icon: "trash",
             variant: "ghost",
           }),
         ]),
@@ -337,7 +337,7 @@ function seccion_columnas(spec: TablaSpec, tablas: Map<string, TablaSpec>): NoxU
           help: "Varias a la vez: sepáralas con comas.",
         }),
         menu("tipo", "¿Qué guarda?", opciones_tipo(true), { value: TIPO_AUTOMATICO }),
-        boton("Agregar", { icon: "fa-plus" }),
+        boton("Agregar", { icon: "plus" }),
       ]),
     ]),
   );
@@ -386,7 +386,7 @@ async function seccion_totales(data: Datos, spec: TablaSpec): Promise<NoxUiNode[
         method: "DELETE",
         action: `${base}/${r.clave}`,
         confirm: `¿Quitar el total «${r.etiqueta}»?`,
-        icon: "fa-trash",
+        icon: "trash",
         variant: "ghost",
       }),
     ]),
@@ -405,7 +405,7 @@ async function seccion_totales(data: Datos, spec: TablaSpec): Promise<NoxUiNode[
           help: numericas.length ? "" : "Para sumar o promediar agrega antes una columna de número, dinero o sí/no.",
         }),
         nodo("nox.input-text", { name: "etiqueta", label: "Nombre (opcional)", placeholder: "Se propone solo: «Total de Monto»" }),
-        boton("Agregar total", { icon: "fa-plus" }),
+        boton("Agregar total", { icon: "plus" }),
       ]),
     ]),
     nodo("nox.card", { title: "Total con fórmula" }, [
@@ -421,7 +421,7 @@ async function seccion_totales(data: Datos, spec: TablaSpec): Promise<NoxUiNode[
           },
           catalogo_formula(spec, otras, { total: true }),
         ),
-        boton("Agregar total", { icon: "fa-plus" }),
+        boton("Agregar total", { icon: "plus" }),
       ]),
     ]),
   );
@@ -506,13 +506,13 @@ function seccion_fijos(spec: TablaSpec): NoxUiNode[] {
     nodo("nox.card", { title: c.etiqueta }, [
       nodo("nox.form", { method: "PATCH", action: `${base}/${c.clave}` }, [
         nodo("nox.input-text", { name: "valor", label: con_unidad("Valor", c.unidad ? `(${c.unidad})` : null), value: c.valor ?? "" }),
-        boton("Guardar", { icon: "fa-floppy-disk" }),
+        boton("Guardar", { icon: "floppy" }),
       ]),
       boton("Quitar", {
         method: "DELETE",
         action: `${base}/${c.clave}`,
         confirm: `¿Quitar el valor fijo «${c.etiqueta}»?`,
-        icon: "fa-trash",
+        icon: "trash",
         variant: "ghost",
       }),
     ]),
@@ -524,7 +524,7 @@ function seccion_fijos(spec: TablaSpec): NoxUiNode[] {
         nodo("nox.input-text", { name: "etiqueta", label: "Nombre", placeholder: "Ej.: Meta del mes", required: true }),
         nodo("nox.input-text", { name: "valor", label: "Valor", placeholder: "Ej.: 5000" }),
         nodo("nox.input-text", { name: "unidad", label: "Unidad (opcional)", placeholder: "$, km, L, %…" }),
-        boton("Agregar", { icon: "fa-plus" }),
+        boton("Agregar", { icon: "plus" }),
       ]),
     ]),
   );
@@ -565,7 +565,7 @@ function seccion_cierre(spec: TablaSpec): NoxUiNode[] {
               method: "DELETE",
               action: `${base}/${c.clave}`,
               confirm: `¿Quitar «${c.etiqueta}» del cierre? Lo ya anotado en cierres hechos se queda.`,
-              icon: "fa-trash",
+              icon: "trash",
               variant: "ghost",
             }),
             ],
@@ -590,7 +590,7 @@ function seccion_cierre(spec: TablaSpec): NoxUiNode[] {
           help: "Solo para «Lista de opciones»: una por renglón o separadas por comas.",
         }),
         nodo("nox.input-checkbox", { name: "requerido", label: "Obligatorio", value: false }),
-        boton("Agregar", { icon: "fa-plus" }),
+        boton("Agregar", { icon: "plus" }),
       ]),
     ]),
   );
@@ -633,7 +633,7 @@ function tarjeta_al_escanear(spec: TablaSpec): NoxUiNode {
           })),
           { value: actual?.clave ?? columnas.find((c) => c.tipo === "codigo")?.clave ?? columnas[0]!.clave },
         ),
-        boton("Guardar", { icon: "fa-floppy-disk" }),
+        boton("Guardar", { icon: "floppy" }),
       ],
     ),
   ]);
@@ -722,7 +722,7 @@ function seccion_reglas(spec: TablaSpec, tablas: Map<string, TablaSpec>): NoxUiN
           method: "DELETE",
           action: `api://herr-tablas/${spec.id}/reglas/${regla.id}`,
           confirm: `¿Quitar la regla «${regla.nombre || "Regla"}»?`,
-          icon: "fa-trash",
+          icon: "trash",
           variant: "ghost",
         }),
       ]),
@@ -791,7 +791,7 @@ function seccion_reglas(spec: TablaSpec, tablas: Map<string, TablaSpec>): NoxUiN
                 ]),
               ]
             : []),
-          boton("Agregar regla", { icon: "fa-plus" }),
+          boton("Agregar regla", { icon: "plus" }),
         ],
       ),
     ]),
@@ -804,7 +804,7 @@ function seccion_ajustes(spec: TablaSpec): NoxUiNode[] {
     nodo("nox.form", { method: "PATCH", action: `api://herr-tablas/${spec.id}` }, [
       nodo("nox.input-text", { name: "name", label: "Nombre de la tabla", value: spec.name, required: true }),
       nodo("nox.input-textarea", { name: "description", label: "Descripción", value: spec.description ?? "" }),
-      nodo("nox.input-icon", { name: "icono", label: "Ícono", value: spec.icono ?? "fa-table" }),
+      nodo("nox.input-icon", { name: "icono", label: "Ícono", value: spec.icono ?? "table" }),
       menu(
         "orden_campo",
         "Ordenar la lista por",
@@ -825,7 +825,7 @@ function seccion_ajustes(spec: TablaSpec): NoxUiNode[] {
         help: "Un cierre archiva los registros con un nombre y una fecha y deja la tabla vacía: sirve para jornadas, cortes de caja o inventarios, no para catálogos.",
         value: spec.cerrable !== false,
       }),
-      boton("Guardar ajustes", { icon: "fa-floppy-disk" }),
+      boton("Guardar ajustes", { icon: "floppy" }),
     ]),
     tarjeta_al_escanear(spec),
     nodo("nox.card", { title: "Eliminar la tabla" }, [
@@ -835,7 +835,7 @@ function seccion_ajustes(spec: TablaSpec): NoxUiNode[] {
         action: `api://herr-tablas/${spec.id}`,
         confirm: `¿Eliminar la tabla «${spec.name}»?`,
         then: ID_TABLA,
-        icon: "fa-trash",
+        icon: "trash",
         variant: "ghost",
       }),
     ]),
@@ -888,8 +888,8 @@ export async function pagina_disenar(data: Datos, spec: TablaSpec, params: URLSe
   if (seccion === "ajustes") hijos.push(...seccion_ajustes(spec));
   hijos.push(
     nodo("nox.toolbar", {}, [
-      boton("Capturar datos", { href: href_captura(spec.id), icon: "fa-pen-to-square", variant: "primary" }),
-      boton("Ver la tabla", { href: href_tabla(spec.id), icon: "fa-table" }),
+      boton("Capturar datos", { href: href_captura(spec.id), icon: "pencil-square", variant: "primary" }),
+      boton("Ver la tabla", { href: href_tabla(spec.id), icon: "table" }),
     ]),
   );
   return pagina(ID_TABLA, `Diseñar · ${spec.name}`, hijos);
@@ -1247,7 +1247,7 @@ async function seccion_opcion(data: Datos, spec: TablaSpec, campo: CampoSpec, de
             value: sola ?? (plantilla ? CON_PLANTILLA : SIN_COLUMNA),
           });
         }),
-        boton("Guardar columnas", { icon: "fa-floppy-disk" }),
+        boton("Guardar columnas", { icon: "floppy" }),
       ]),
     ]),
     nodo("nox.card", { title: "Escribir plantillas" }, [
@@ -1270,7 +1270,7 @@ async function seccion_opcion(data: Datos, spec: TablaSpec, campo: CampoSpec, de
             { min: 1, max: 3 },
           );
         }),
-        boton("Guardar plantillas", { icon: "fa-floppy-disk" }),
+        boton("Guardar plantillas", { icon: "floppy" }),
       ]),
     ]),
     ...(fotos.length
@@ -1297,7 +1297,7 @@ async function seccion_opcion(data: Datos, spec: TablaSpec, campo: CampoSpec, de
                 label: "Enseñarla en la lista y al imprimir",
                 value: campo.ref_foto_en_tabla === true,
               }),
-              boton("Guardar foto", { icon: "fa-floppy-disk" }),
+              boton("Guardar foto", { icon: "floppy" }),
             ]),
           ]),
         ]
@@ -1324,7 +1324,7 @@ function tarjeta_escanear(action: string, campo: CampoSpec, destino: TablaSpec):
         label: "Elegir el registro escaneando su código",
         value: campo.ref_escaner === true,
       }),
-      boton("Guardar", { icon: "fa-floppy-disk" }),
+      boton("Guardar", { icon: "floppy" }),
     ]),
   ]);
 }
@@ -1348,13 +1348,13 @@ function seccion_subtabla(spec: TablaSpec, sub: CampoSpec, tablas: Map<string, T
       columnas.map((c) =>
         nodo("nox.detail", { text: c.etiqueta, items: detalle_columna(sspec, c, tablas) }, [
           nodo("nox.toolbar", {}, [
-            boton("Editar", { href: href_tabla(spec.id, { modo: "campo", campo: `${sub.clave}.${c.clave}` }), icon: "fa-pen" }),
+            boton("Editar", { href: href_tabla(spec.id, { modo: "campo", campo: `${sub.clave}.${c.clave}` }), icon: "pen" }),
             boton("Quitar", {
               method: "DELETE",
               action: `${base}/${sub.clave}.${c.clave}`,
               then: THEN_DISENO,
               confirm: `¿Quitar la columna «${c.etiqueta}» de «${sub.etiqueta}»?`,
-              icon: "fa-trash",
+              icon: "trash",
               variant: "ghost",
             }),
           ]),
@@ -1372,7 +1372,7 @@ function seccion_subtabla(spec: TablaSpec, sub: CampoSpec, tablas: Map<string, T
           help: "Varias a la vez: sepáralas con comas.",
         }),
         menu("tipo", "¿Qué guarda?", opciones_tipo(true, true), { value: TIPO_AUTOMATICO }),
-        boton("Agregar", { icon: "fa-plus" }),
+        boton("Agregar", { icon: "plus" }),
       ]),
     ]),
   ];
@@ -1396,7 +1396,7 @@ export async function pagina_campo(data: Datos, spec_tabla: TablaSpec, clave: st
     ),
   ];
   if (!campo) {
-    hijos.push(nodo("nox.empty", { text: "La columna ya no existe" }, [boton("Volver al diseño", { href: disenar, icon: "fa-arrow-left" })]));
+    hijos.push(nodo("nox.empty", { text: "La columna ya no existe" }, [boton("Volver al diseño", { href: disenar, icon: "arrow-left" })]));
     return pagina(ID_TABLA, spec.name, hijos);
   }
   const tipo = TIPOS_UI[campo.tipo];
@@ -1450,7 +1450,7 @@ export async function pagina_campo(data: Datos, spec_tabla: TablaSpec, clave: st
     nodo(
       "nox.form",
       { method: "PATCH", action: `api://herr-tablas/${spec_tabla.id}/campos/${ruta}`, then: THEN_DISENO },
-      [...entradas, boton("Guardar columna", { icon: "fa-floppy-disk" })],
+      [...entradas, boton("Guardar columna", { icon: "floppy" })],
     ),
   );
   if (campo.tipo === "subtabla") hijos.push(...seccion_subtabla(spec_tabla, campo, tablas));
@@ -1459,13 +1459,13 @@ export async function pagina_campo(data: Datos, spec_tabla: TablaSpec, clave: st
   const volver = sub ? href_tabla(spec_tabla.id, { modo: "campo", campo: sub.clave }) : disenar;
   hijos.push(
     nodo("nox.toolbar", {}, [
-      boton("Volver", { href: volver, icon: "fa-arrow-left" }),
+      boton("Volver", { href: volver, icon: "arrow-left" }),
       boton("Quitar columna", {
         method: "DELETE",
         action: `api://herr-tablas/${spec_tabla.id}/campos/${ruta}`,
         confirm: `¿Quitar la columna «${campo.etiqueta}»? Lo ya capturado en ella deja de verse.`,
         then: sub ? `${ID_TABLA}?id=${spec_tabla.id}&modo=campo&campo=${sub.clave}` : `${ID_TABLA}?id=${spec_tabla.id}&modo=disenar`,
-        icon: "fa-trash",
+        icon: "trash",
         variant: "ghost",
       }),
     ]),

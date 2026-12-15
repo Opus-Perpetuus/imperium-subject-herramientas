@@ -106,7 +106,7 @@ export const herr_voz_module = define_module({
       pageId: "herramientas.herr-asistente",
       path: "herr-asistente",
       permission: "subject.herramientas.herr-voz.read",
-      icon: "fa-microphone-lines",
+      icon: "mic",
     },
     {
       id: "herramientas.herr-voz",
@@ -115,7 +115,7 @@ export const herr_voz_module = define_module({
       pageId: "herramientas.herr-voz",
       path: "herr-voz",
       permission: "subject.herramientas.herr-voz.read",
-      icon: "fa-sliders",
+      icon: "sliders",
     },
     {
       id: "herramientas.herr-voz-bitacora",
@@ -124,7 +124,7 @@ export const herr_voz_module = define_module({
       pageId: "herramientas.herr-voz-bitacora",
       path: "herr-voz-bitacora",
       permission: "subject.herramientas.herr-voz.read",
-      icon: "fa-clock-rotate-left",
+      icon: "clock-history",
     },
   ],
 });

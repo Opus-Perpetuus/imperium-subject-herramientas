@@ -105,7 +105,7 @@ export const herr_jornadas_module = define_module({
       pageId: "herramientas.herr-jornadas",
       path: "herr-jornadas",
       permission: "subject.herramientas.herr-jornadas.read",
-      icon: "fa-calendar-day",
+      icon: "calendar-day",
     },
     {
       id: "herramientas.herr-jornada",
@@ -114,7 +114,7 @@ export const herr_jornadas_module = define_module({
       pageId: "herramientas.herr-jornada",
       path: "herr-jornada",
       permission: "subject.herramientas.herr-jornadas.read",
-      icon: "fa-motorcycle",
+      icon: "motorcycle",
     },
     {
       id: "herramientas.herr-liquidacion",
@@ -123,7 +123,7 @@ export const herr_jornadas_module = define_module({
       pageId: "herramientas.herr-liquidacion",
       path: "herr-liquidacion",
       permission: "subject.herramientas.herr-jornadas.read",
-      icon: "fa-hand-holding-dollar",
+      icon: "cash-coin",
     },
   ],
 });

@@ -102,7 +102,7 @@ export const herr_vehiculos_module = define_module({
       pageId: "herramientas.herr-vehiculos",
       path: "herr-vehiculos",
       permission: "subject.herramientas.herr-vehiculos.read",
-      icon: "fa-motorcycle",
+      icon: "motorcycle",
     },
   ],
 });

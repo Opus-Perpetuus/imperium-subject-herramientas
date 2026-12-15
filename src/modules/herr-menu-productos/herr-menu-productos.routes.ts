@@ -59,7 +59,7 @@ export const herr_menu_productos_module = define_module({
       pageId: "herramientas.herr-menu-productos",
       path: "herr-menu-productos",
       permission: "subject.herramientas.herr-menu-productos.read",
-      icon: "fa-utensils",
+      icon: "fork-knife",
     },
   ],
 });

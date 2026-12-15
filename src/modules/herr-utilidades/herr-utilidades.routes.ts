@@ -21,7 +21,7 @@ export const herr_utilidades_module = define_module({
       pageId: "herramientas.herr-utilidades",
       path: "herr-utilidades",
       permission: "subject.herramientas.herr-utilidades.read",
-      icon: "fa-screwdriver-wrench",
+      icon: "tools",
     },
   ],
 });

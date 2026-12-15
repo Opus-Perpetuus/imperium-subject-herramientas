@@ -22,7 +22,7 @@ export const herr_inicio_module = define_module({
       pageId: "herramientas.herr-inicio",
       path: "herr-inicio",
       permission: "subject.herramientas.herr-inicio.read",
-      icon: "fa-toolbox",
+      icon: "toolbox",
     },
   ],
 });

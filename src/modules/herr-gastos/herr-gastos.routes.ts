@@ -84,7 +84,7 @@ export const herr_gastos_module = define_module({
       pageId: "herramientas.herr-gastos",
       path: "herr-gastos",
       permission: "subject.herramientas.herr-gastos.read",
-      icon: "fa-money-bill-wave",
+      icon: "cash-stack",
     },
   ],
 });

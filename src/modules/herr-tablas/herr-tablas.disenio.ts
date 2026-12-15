@@ -389,7 +389,7 @@ export const herr_tablas_disenio = define_routes({
         name,
         description: "",
         is_active: true,
-        icono: "fa-table",
+        icono: "table",
         campos,
         constantes: [],
         resumenes: totales_por_defecto(campos),

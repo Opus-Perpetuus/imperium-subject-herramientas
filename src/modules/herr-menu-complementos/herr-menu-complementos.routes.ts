@@ -59,7 +59,7 @@ export const herr_menu_complementos_module = define_module({
       pageId: "herramientas.herr-menu-complementos",
       path: "herr-menu-complementos",
       permission: "subject.herramientas.herr-menu-complementos.read",
-      icon: "fa-drumstick-bite",
+      icon: "bone",
     },
   ],
 });

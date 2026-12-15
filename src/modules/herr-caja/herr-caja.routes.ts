@@ -89,7 +89,7 @@ export const herr_caja_module = define_module({
       pageId: "herramientas.herr-caja",
       path: "herr-caja",
       permission: "subject.herramientas.herr-caja.read",
-      icon: "fa-cash-register",
+      icon: "cash-register",
     },
   ],
 });
