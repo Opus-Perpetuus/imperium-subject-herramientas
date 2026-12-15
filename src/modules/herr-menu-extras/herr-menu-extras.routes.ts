@@ -53,7 +53,7 @@ export const herr_menu_extras_module = define_module({
       pageId: "herramientas.herr-menu-extras",
       path: "herr-menu-extras",
       permission: "subject.herramientas.herr-menu-extras.read",
-      icon: "fa-plus-circle",
+      icon: "plus-circle",
     },
   ],
 });

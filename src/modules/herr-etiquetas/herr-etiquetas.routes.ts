@@ -62,7 +62,7 @@ export const herr_etiquetas_module = define_module({
       pageId: "herramientas.herr-etiquetas",
       path: "herr-etiquetas",
       permission: "subject.herramientas.herr-etiquetas.read",
-      icon: "fa-tags",
+      icon: "tags",
     },
   ],
 });

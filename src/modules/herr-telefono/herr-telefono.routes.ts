@@ -207,7 +207,7 @@ export const herr_telefono_module = define_module({
       id: "herramientas-nav-telefono",
       label: "Teléfono",
       order: 30,
-      icon: "fa-phone",
+      icon: "telephone",
       children: [
         {
           id: "herramientas-herr-telefono",
@@ -216,7 +216,7 @@ export const herr_telefono_module = define_module({
           pageId: "herramientas.herr-telefono",
           path: "/herr-telefono",
           permission: "subject.herramientas.herr-telefono.read",
-          icon: "fa-phone-volume",
+          icon: "telephone-outbound",
         },
         {
           id: "herramientas-herr-telefono-contactos",
@@ -225,7 +225,7 @@ export const herr_telefono_module = define_module({
           pageId: "herramientas.herr-telefono-contactos",
           path: "/herr-telefono-contactos",
           permission: "subject.herramientas.herr-telefono.read",
-          icon: "fa-address-book",
+          icon: "person-rolodex",
         },
         {
           id: "herramientas-herr-telefono-llamadas",
@@ -234,7 +234,7 @@ export const herr_telefono_module = define_module({
           pageId: "herramientas.herr-telefono-llamadas",
           path: "/herr-telefono-llamadas",
           permission: "subject.herramientas.herr-telefono.read",
-          icon: "fa-phone-slash",
+          icon: "telephone-x",
         },
         {
           id: "herramientas-herr-telefono-android",
@@ -243,7 +243,7 @@ export const herr_telefono_module = define_module({
           pageId: "herramientas.herr-telefono-android",
           path: "/herr-telefono-android",
           permission: "subject.herramientas.herr-telefono.read",
-          icon: "fa-mobile-screen",
+          icon: "phone",
         },
       ],
     },

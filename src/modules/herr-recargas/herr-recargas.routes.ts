@@ -242,7 +242,7 @@ export const herr_recargas_module = define_module({
       pageId: "herramientas.herr-recargas",
       path: "herr-recargas",
       permission: "subject.herramientas.herr-recargas.read",
-      icon: "fa-gas-pump",
+      icon: "fuel-pump",
     },
   ],
 });

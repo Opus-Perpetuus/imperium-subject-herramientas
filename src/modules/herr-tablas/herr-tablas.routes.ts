@@ -70,7 +70,7 @@ export const herr_tablas_module = define_module({
       pageId: "herramientas.herr-tablas",
       path: "herr-tablas",
       permission: "subject.herramientas.herr-tablas.read",
-      icon: "fa-table-list",
+      icon: "view-list",
     },
     {
       id: "herramientas.herr-tabla",
@@ -79,7 +79,7 @@ export const herr_tablas_module = define_module({
       pageId: "herramientas.herr-tabla",
       path: "herr-tabla",
       permission: "subject.herramientas.herr-tablas.read",
-      icon: "fa-table",
+      icon: "table",
     },
   ],
 });

@@ -212,7 +212,7 @@
           "order": 0,
           "path": "herr-inicio",
           "permission": "subject.herramientas.herr-inicio.read",
-          "icon": "fa-toolbox"
+          "icon": "toolbox"
         },
         {
           "id": "herramientas.herr-tablas",
@@ -221,7 +221,7 @@
           "order": 10,
           "path": "herr-tablas",
           "permission": "subject.herramientas.herr-tablas.read",
-          "icon": "fa-table-list"
+          "icon": "view-list"
         },
         {
           "id": "herramientas.herr-tabla",
@@ -230,7 +230,7 @@
           "order": 11,
           "path": "herr-tabla",
           "permission": "subject.herramientas.herr-tablas.read",
-          "icon": "fa-table"
+          "icon": "table"
         },
         {
           "id": "herramientas.herr-registros",
@@ -239,7 +239,7 @@
           "order": 20,
           "path": "herr-registros",
           "permission": "subject.herramientas.herr-registros.read",
-          "icon": "fa-list-ol"
+          "icon": "list-ol"
         },
         {
           "id": "herramientas.herr-registro",
@@ -248,7 +248,7 @@
           "order": 21,
           "path": "herr-registro",
           "permission": "subject.herramientas.herr-registros.write",
-          "icon": "fa-pen-to-square"
+          "icon": "pencil-square"
         },
         {
           "id": "herramientas.herr-cierres",
@@ -257,7 +257,7 @@
           "order": 30,
           "path": "herr-cierres",
           "permission": "subject.herramientas.herr-cierres.read",
-          "icon": "fa-box-archive"
+          "icon": "archive"
         },
         {
           "id": "herramientas.herr-jornadas",
@@ -266,7 +266,7 @@
           "order": 10,
           "path": "herr-jornadas",
           "permission": "subject.herramientas.herr-jornadas.read",
-          "icon": "fa-calendar-day"
+          "icon": "calendar-day"
         },
         {
           "id": "herramientas.herr-jornada",
@@ -275,7 +275,7 @@
           "order": 11,
           "path": "herr-jornada",
           "permission": "subject.herramientas.herr-jornadas.read",
-          "icon": "fa-motorcycle"
+          "icon": "motorcycle"
         },
         {
           "id": "herramientas.herr-liquidacion",
@@ -284,7 +284,7 @@
           "order": 12,
           "path": "herr-liquidacion",
           "permission": "subject.herramientas.herr-jornadas.read",
-          "icon": "fa-hand-holding-dollar"
+          "icon": "cash-coin"
         },
         {
           "id": "herramientas.herr-pedidos",
@@ -293,7 +293,7 @@
           "order": 20,
           "path": "herr-pedidos",
           "permission": "subject.herramientas.herr-pedidos.read",
-          "icon": "fa-receipt"
+          "icon": "receipt"
         },
         {
           "id": "herramientas.herr-gastos",
@@ -302,7 +302,7 @@
           "order": 30,
           "path": "herr-gastos",
           "permission": "subject.herramientas.herr-gastos.read",
-          "icon": "fa-money-bill-wave"
+          "icon": "cash-stack"
         },
         {
           "id": "herramientas.herr-caja",
@@ -311,7 +311,7 @@
           "order": 40,
           "path": "herr-caja",
           "permission": "subject.herramientas.herr-caja.read",
-          "icon": "fa-cash-register"
+          "icon": "cash-register"
         },
         {
           "id": "herramientas.herr-menu-categorias",
@@ -320,7 +320,7 @@
           "order": 50,
           "path": "herr-menu-categorias",
           "permission": "subject.herramientas.herr-menu-categorias.read",
-          "icon": "fa-layer-group"
+          "icon": "layers"
         },
         {
           "id": "herramientas.herr-menu-tamanos",
@@ -329,7 +329,7 @@
           "order": 51,
           "path": "herr-menu-tamanos",
           "permission": "subject.herramientas.herr-menu-tamanos.read",
-          "icon": "fa-ruler"
+          "icon": "ruler"
         },
         {
           "id": "herramientas.herr-menu-productos",
@@ -338,7 +338,7 @@
           "order": 52,
           "path": "herr-menu-productos",
           "permission": "subject.herramientas.herr-menu-productos.read",
-          "icon": "fa-utensils"
+          "icon": "fork-knife"
         },
         {
           "id": "herramientas.herr-menu-extras",
@@ -347,7 +347,7 @@
           "order": 53,
           "path": "herr-menu-extras",
           "permission": "subject.herramientas.herr-menu-extras.read",
-          "icon": "fa-plus-circle"
+          "icon": "plus-circle"
         },
         {
           "id": "herramientas.herr-menu-complementos",
@@ -356,7 +356,7 @@
           "order": 54,
           "path": "herr-menu-complementos",
           "permission": "subject.herramientas.herr-menu-complementos.read",
-          "icon": "fa-drumstick-bite"
+          "icon": "bone"
         },
         {
           "id": "herramientas.herr-menu-promos",
@@ -365,7 +365,7 @@
           "order": 55,
           "path": "herr-menu-promos",
           "permission": "subject.herramientas.herr-menu-promos.read",
-          "icon": "fa-tags"
+          "icon": "tags"
         },
         {
           "id": "herramientas.herr-vehiculos",
@@ -374,7 +374,7 @@
           "order": 50,
           "path": "herr-vehiculos",
           "permission": "subject.herramientas.herr-vehiculos.read",
-          "icon": "fa-motorcycle"
+          "icon": "motorcycle"
         },
         {
           "id": "herramientas.herr-domicilios",
@@ -383,7 +383,7 @@
           "order": 51,
           "path": "herr-domicilios",
           "permission": "subject.herramientas.herr-domicilios.read",
-          "icon": "fa-location-dot"
+          "icon": "geo-alt"
         },
         {
           "id": "herramientas.herr-etiquetas",
@@ -392,7 +392,7 @@
           "order": 52,
           "path": "herr-etiquetas",
           "permission": "subject.herramientas.herr-etiquetas.read",
-          "icon": "fa-tags"
+          "icon": "tags"
         },
         {
           "id": "herramientas.herr-recargas",
@@ -401,7 +401,7 @@
           "order": 53,
           "path": "herr-recargas",
           "permission": "subject.herramientas.herr-recargas.read",
-          "icon": "fa-gas-pump"
+          "icon": "fuel-pump"
         },
         {
           "id": "herramientas.herr-rutas",
@@ -410,13 +410,13 @@
           "order": 54,
           "path": "herr-rutas",
           "permission": "subject.herramientas.herr-rutas.read",
-          "icon": "fa-route"
+          "icon": "signpost-split"
         },
         {
           "id": "herramientas-nav-telefono",
           "label": "Teléfono",
           "order": 30,
-          "icon": "fa-phone",
+          "icon": "telephone",
           "children": [
             {
               "id": "herramientas-herr-telefono",
@@ -425,7 +425,7 @@
               "order": 10,
               "path": "/herr-telefono",
               "permission": "subject.herramientas.herr-telefono.read",
-              "icon": "fa-phone-volume"
+              "icon": "telephone-outbound"
             },
             {
               "id": "herramientas-herr-telefono-contactos",
@@ -434,7 +434,7 @@
               "order": 20,
               "path": "/herr-telefono-contactos",
               "permission": "subject.herramientas.herr-telefono.read",
-              "icon": "fa-address-book"
+              "icon": "person-rolodex"
             },
             {
               "id": "herramientas-herr-telefono-llamadas",
@@ -443,7 +443,7 @@
               "order": 30,
               "path": "/herr-telefono-llamadas",
               "permission": "subject.herramientas.herr-telefono.read",
-              "icon": "fa-phone-slash"
+              "icon": "telephone-x"
             },
             {
               "id": "herramientas-herr-telefono-android",
@@ -452,7 +452,7 @@
               "order": 40,
               "path": "/herr-telefono-android",
               "permission": "subject.herramientas.herr-telefono.read",
-              "icon": "fa-mobile-screen"
+              "icon": "phone"
             }
           ]
         },
@@ -463,7 +463,7 @@
           "order": 60,
           "path": "herr-asistente",
           "permission": "subject.herramientas.herr-voz.read",
-          "icon": "fa-microphone-lines"
+          "icon": "mic"
         },
         {
           "id": "herramientas.herr-voz",
@@ -472,7 +472,7 @@
           "order": 61,
           "path": "herr-voz",
           "permission": "subject.herramientas.herr-voz.read",
-          "icon": "fa-sliders"
+          "icon": "sliders"
         },
         {
           "id": "herramientas.herr-voz-bitacora",
@@ -481,13 +481,13 @@
           "order": 62,
           "path": "herr-voz-bitacora",
           "permission": "subject.herramientas.herr-voz.read",
-          "icon": "fa-clock-rotate-left"
+          "icon": "clock-history"
         },
         {
           "id": "herramientas-nav-agenda",
           "label": "Agenda",
           "order": 50,
-          "icon": "fa-calendar",
+          "icon": "calendar",
           "children": [
             {
               "id": "herramientas-herr-agenda",
@@ -496,7 +496,7 @@
               "order": 10,
               "path": "/herr-agenda",
               "permission": "subject.herramientas.herr-agenda.read",
-              "icon": "fa-calendar-days"
+              "icon": "calendar3"
             },
             {
               "id": "herramientas-herr-agenda-dia",
@@ -505,7 +505,7 @@
               "order": 20,
               "path": "/herr-agenda-dia",
               "permission": "subject.herramientas.herr-agenda.read",
-              "icon": "fa-calendar-day"
+              "icon": "calendar-day"
             }
           ]
         },
@@ -516,7 +516,7 @@
           "order": 90,
           "path": "herr-utilidades",
           "permission": "subject.herramientas.herr-utilidades.read",
-          "icon": "fa-screwdriver-wrench"
+          "icon": "tools"
         }
       ]
     }
@@ -528,7 +528,7 @@
       "permission": "subject.herramientas.herr-inicio.read",
       "leaf": {
         "kind": "page",
-        "icon": "fa-toolbox",
+        "icon": "toolbox",
         "permission": "subject.herramientas.herr-inicio.read"
       }
     },
@@ -539,7 +539,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-tablas",
-        "icon": "fa-table-list",
+        "icon": "view-list",
         "listHeaders": {
           "es": {
             "name": "Nombre",
@@ -567,7 +567,7 @@
       "permission": "subject.herramientas.herr-tablas.read",
       "leaf": {
         "kind": "page",
-        "icon": "fa-table",
+        "icon": "table",
         "permission": "subject.herramientas.herr-tablas.read"
       }
     },
@@ -578,7 +578,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-registros",
-        "icon": "fa-list-ol",
+        "icon": "list-ol",
         "listHeaders": {
           "es": {
             "foto": "Foto",
@@ -604,7 +604,7 @@
       "permission": "subject.herramientas.herr-registros.write",
       "leaf": {
         "kind": "page",
-        "icon": "fa-pen-to-square",
+        "icon": "pencil-square",
         "permission": "subject.herramientas.herr-registros.read"
       }
     },
@@ -615,7 +615,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-cierres",
-        "icon": "fa-box-archive",
+        "icon": "archive",
         "listHeaders": {
           "es": {
             "name": "Registro",
@@ -642,7 +642,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-jornadas",
-        "icon": "fa-flag-checkered",
+        "icon": "flag-checkered",
         "listHeaders": {
           "es": {
             "fecha": "Fecha",
@@ -672,7 +672,7 @@
       "permission": "subject.herramientas.herr-jornadas.read",
       "leaf": {
         "kind": "page",
-        "icon": "fa-motorcycle",
+        "icon": "motorcycle",
         "permission": "subject.herramientas.herr-jornadas.read"
       }
     },
@@ -682,7 +682,7 @@
       "permission": "subject.herramientas.herr-jornadas.read",
       "leaf": {
         "kind": "page",
-        "icon": "fa-hand-holding-dollar",
+        "icon": "cash-coin",
         "permission": "subject.herramientas.herr-jornadas.read"
       }
     },
@@ -693,7 +693,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-pedidos",
-        "icon": "fa-clipboard-check",
+        "icon": "clipboard-check",
         "listHeaders": {
           "es": {
             "orden": "N.º",
@@ -722,7 +722,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-gastos",
-        "icon": "fa-money-bill-wave",
+        "icon": "cash-stack",
         "listHeaders": {
           "es": {
             "fecha": "Fecha",
@@ -751,7 +751,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-caja",
-        "icon": "fa-cash-register",
+        "icon": "cash-register",
         "listHeaders": {
           "es": {
             "fecha": "Fecha",
@@ -778,7 +778,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-menu-categorias",
-        "icon": "fa-layer-group",
+        "icon": "layers",
         "listHeaders": {
           "es": {
             "name": "Nombre",
@@ -801,7 +801,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-menu-tamanos",
-        "icon": "fa-ruler",
+        "icon": "ruler",
         "listHeaders": {
           "es": {
             "name": "Nombre",
@@ -830,7 +830,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-menu-productos",
-        "icon": "fa-box-open",
+        "icon": "box-seam",
         "listHeaders": {
           "es": {
             "name": "Nombre",
@@ -855,7 +855,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-menu-extras",
-        "icon": "fa-circle-plus",
+        "icon": "plus-circle",
         "listHeaders": {
           "es": {
             "name": "Nombre",
@@ -880,7 +880,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-menu-complementos",
-        "icon": "fa-bowl-food",
+        "icon": "bowl-food",
         "listHeaders": {
           "es": {
             "name": "Grupo",
@@ -907,7 +907,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-menu-promos",
-        "icon": "fa-percent",
+        "icon": "percent",
         "listHeaders": {
           "es": {
             "name": "Nombre",
@@ -934,7 +934,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-vehiculos",
-        "icon": "fa-car",
+        "icon": "car-front",
         "listHeaders": {
           "es": {
             "name": "Vehículo",
@@ -963,7 +963,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-domicilios",
-        "icon": "fa-map-location-dot",
+        "icon": "map",
         "listHeaders": {
           "es": {
             "name": "Alias",
@@ -994,7 +994,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-etiquetas",
-        "icon": "fa-hashtag",
+        "icon": "hash",
         "listHeaders": {
           "es": {
             "name": "Nombre",
@@ -1017,7 +1017,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-recargas",
-        "icon": "fa-gas-pump",
+        "icon": "fuel-pump",
         "listHeaders": {
           "es": {
             "name": "Recarga",
@@ -1048,7 +1048,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-rutas",
-        "icon": "fa-route",
+        "icon": "signpost-split",
         "listHeaders": {
           "es": {
             "name": "Ruta",
@@ -1077,7 +1077,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-telefono",
-        "icon": "fa-phone-volume",
+        "icon": "telephone-outbound",
         "listHeaders": {
           "es": {
             "name": "Perfil",
@@ -1106,7 +1106,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-telefono/contactos",
-        "icon": "fa-address-book",
+        "icon": "person-rolodex",
         "listHeaders": {
           "es": {
             "name": "Contacto",
@@ -1133,7 +1133,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-telefono/llamadas",
-        "icon": "fa-phone-slash",
+        "icon": "telephone-x",
         "listHeaders": {
           "es": {
             "fecha_hora": "Cuándo",
@@ -1167,7 +1167,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-voz",
-        "icon": "fa-sliders",
+        "icon": "sliders",
         "listHeaders": {
           "es": {
             "name": "Perfil",
@@ -1195,7 +1195,7 @@
       "permission": "subject.herramientas.herr-voz.read",
       "leaf": {
         "kind": "page",
-        "icon": "fa-microphone-lines",
+        "icon": "mic",
         "permission": "subject.herramientas.herr-voz.read"
       }
     },
@@ -1206,7 +1206,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-voz/bitacora",
-        "icon": "fa-scroll",
+        "icon": "scroll",
         "listHeaders": {
           "es": {
             "fecha_hora": "Fecha",
@@ -1237,7 +1237,7 @@
       "leaf": {
         "kind": "crud",
         "appBase": "herr-agenda",
-        "icon": "fa-calendar-days",
+        "icon": "calendar3",
         "listHeaders": {
           "es": {
             "fecha": "Fecha",
@@ -1265,7 +1265,7 @@
       "permission": "subject.herramientas.herr-agenda.read",
       "leaf": {
         "kind": "page",
-        "icon": "fa-calendar-day",
+        "icon": "calendar-day",
         "permission": "subject.herramientas.herr-agenda.read"
       }
     },
@@ -1275,7 +1275,7 @@
       "permission": "subject.herramientas.herr-utilidades.read",
       "leaf": {
         "kind": "page",
-        "icon": "fa-screwdriver-wrench",
+        "icon": "tools",
         "permission": "subject.herramientas.herr-utilidades.read"
       }
     }

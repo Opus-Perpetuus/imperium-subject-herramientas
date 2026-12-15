@@ -71,7 +71,7 @@ export const herr_rutas_module = define_module({
       pageId: "herramientas.herr-rutas",
       path: "herr-rutas",
       permission: "subject.herramientas.herr-rutas.read",
-      icon: "fa-route",
+      icon: "signpost-split",
     },
   ],
 });

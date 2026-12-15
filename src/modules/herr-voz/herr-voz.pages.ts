@@ -227,7 +227,7 @@ export function construir_asistente(rows: Array<Record<string, unknown>>): NoxPa
         {
           component: "nox.button",
           text: "Ver la bitácora",
-          props: { text: "Ver la bitácora", href: "/internal/herr-voz-bitacora", icon: "fa-clock-rotate-left", variant: "ghost" },
+          props: { text: "Ver la bitácora", href: "/internal/herr-voz-bitacora", icon: "clock-history", variant: "ghost" },
         },
       ],
     },

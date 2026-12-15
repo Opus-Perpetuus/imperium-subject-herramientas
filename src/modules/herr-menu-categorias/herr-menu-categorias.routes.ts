@@ -64,7 +64,7 @@ export const herr_menu_categorias_module = define_module({
       pageId: "herramientas.herr-menu-categorias",
       path: "herr-menu-categorias",
       permission: "subject.herramientas.herr-menu-categorias.read",
-      icon: "fa-layer-group",
+      icon: "layers",
     },
   ],
 });

@@ -91,7 +91,7 @@ export const herr_pedidos_module = define_module({
       pageId: "herramientas.herr-pedidos",
       path: "herr-pedidos",
       permission: "subject.herramientas.herr-pedidos.read",
-      icon: "fa-receipt",
+      icon: "receipt",
     },
   ],
 });

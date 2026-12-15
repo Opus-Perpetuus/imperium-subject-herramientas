@@ -249,8 +249,8 @@ async function pagina_historial(
   );
   hijos.push(
     nodo("nox.toolbar", {}, [
-      boton("Editar registro", { href: href_registro(spec.id, id), icon: "fa-pen", variant: "secondary" }),
-      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "fa-arrow-left" }),
+      boton("Editar registro", { href: href_registro(spec.id, id), icon: "pen", variant: "secondary" }),
+      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "arrow-left" }),
     ]),
   );
   return pagina(ID_REGISTRO, `Historial · ${nombre}`, hijos);
@@ -332,8 +332,8 @@ export const herr_registros_pages: KirletPageDecl[] = [
               ? { text: "¿En qué tabla anotas?", description: "Elige una de tus tablas." }
               : { text: "Aún no tienes tablas", description: "Crea una en «Mis tablas» y vuelve para anotar." },
             tablas.length
-              ? tablas.map((t) => boton(texto(t.name), { href: `/internal/herr-registro?tabla=${t.id}`, icon: "fa-pen-to-square" }))
-              : [boton("Crear una tabla", { href: "/internal/herr-tabla", icon: "fa-plus" })],
+              ? tablas.map((t) => boton(texto(t.name), { href: `/internal/herr-registro?tabla=${t.id}`, icon: "pencil-square" }))
+              : [boton("Crear una tabla", { href: "/internal/herr-tabla", icon: "plus" })],
           ),
         ]);
       }
@@ -382,14 +382,14 @@ export const herr_registros_pages: KirletPageDecl[] = [
           ...(registro ? [nodo("nox.input-hidden", { name: "id", value: String(registro.id) })] : []),
           ...entradas,
           ...(spec.reglas?.length ? [escaner_de_reglas_en_formulario(registro ? String(registro.id) : undefined)] : []),
-          boton(registro ? "Guardar cambios" : "Guardar", { icon: "fa-floppy-disk" }),
+          boton(registro ? "Guardar cambios" : "Guardar", { icon: "floppy" }),
         ],
       );
       const acciones = registro
         ? [
             boton("Historial de cambios", {
               href: href_registro(spec.id, String(registro.id), { modo: "historial" }),
-              icon: "fa-clock-rotate-left",
+              icon: "clock-history",
               variant: "secondary",
             }),
             boton("Eliminar", {
@@ -397,7 +397,7 @@ export const herr_registros_pages: KirletPageDecl[] = [
               action: `api://herr-registros/${registro.id}`,
               confirm: "¿Eliminar este registro? Deja de verse en la tabla.",
               then: `herramientas.herr-tabla?id=${spec.id}`,
-              icon: "fa-trash",
+              icon: "trash",
               variant: "ghost",
             }),
           ]
@@ -406,7 +406,7 @@ export const herr_registros_pages: KirletPageDecl[] = [
         migas(["Mis tablas", "/internal/herr-tabla"], [spec.name, href_tabla(spec.id)]),
         ...(escaneado?.aviso ? [nodo("nox.markdown-view", { content: `> ${escaneado.aviso}` })] : []),
         form,
-        nodo("nox.toolbar", {}, [...acciones, boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "fa-arrow-left" })]),
+        nodo("nox.toolbar", {}, [...acciones, boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "arrow-left" })]),
       ]);
     },
   },

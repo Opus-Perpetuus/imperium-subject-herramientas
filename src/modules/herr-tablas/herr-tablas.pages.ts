@@ -96,16 +96,16 @@ export const herr_tablas_pages: KirletPageDecl[] = [
       const { filas, columnas, presentacion } = await vista_de_tabla(data, spec);
       const herramientas = [
         ...(anotar
-          ? [boton("Nuevo registro", { href: `/internal/herr-registro?tabla=${spec.id}`, icon: "fa-plus", variant: "primary" })]
+          ? [boton("Nuevo registro", { href: `/internal/herr-registro?tabla=${spec.id}`, icon: "plus", variant: "primary" })]
           : []),
         ...(disenar
-          ? [boton("Diseñar", { href: href_tabla(spec.id, { modo: "disenar" }), icon: "fa-pen-ruler", variant: "secondary" })]
+          ? [boton("Diseñar", { href: href_tabla(spec.id, { modo: "disenar" }), icon: "rulers", variant: "secondary" })]
           : []),
         ...(operar && spec.campos.length
-          ? [boton("Imprimir", { href: href_tabla(spec.id, { modo: "imprimir" }), icon: "fa-print", variant: "secondary" })]
+          ? [boton("Imprimir", { href: href_tabla(spec.id, { modo: "imprimir" }), icon: "printer", variant: "secondary" })]
           : []),
         ...(spec.cerrable
-          ? [boton("Cierres", { href: href_tabla(spec.id, { modo: "cierres" }), icon: "fa-box-archive", variant: "secondary" })]
+          ? [boton("Cierres", { href: href_tabla(spec.id, { modo: "cierres" }), icon: "archive", variant: "secondary" })]
           : []),
       ];
       const hijos: NoxUiNode[] = [migas(["Mis tablas", "/internal/herr-tabla"], [spec.name, href_tabla(spec.id)])];
@@ -118,7 +118,7 @@ export const herr_tablas_pages: KirletPageDecl[] = [
           nodo(
             "nox.empty",
             { text: "Esta tabla aún no tiene columnas", description: "Diséñala: dile qué quieres anotar." },
-            disenar ? [boton("Diseñar la tabla", { href: href_tabla(spec.id, { modo: "disenar" }), icon: "fa-pen-ruler" })] : [],
+            disenar ? [boton("Diseñar la tabla", { href: href_tabla(spec.id, { modo: "disenar" }), icon: "rulers" })] : [],
           ),
         );
         return pagina(ID_TABLA, spec.name, hijos);
@@ -140,7 +140,7 @@ export const herr_tablas_pages: KirletPageDecl[] = [
       );
       hijos.push(lista_de_registros(spec, columnas, params, respaldo));
       if (operar && spec.cerrable && filas.length) {
-        hijos.push(boton("Hacer cierre", { href: href_tabla(spec.id, { modo: "cerrar" }), icon: "fa-box-archive", variant: "secondary" }));
+        hijos.push(boton("Hacer cierre", { href: href_tabla(spec.id, { modo: "cerrar" }), icon: "archive", variant: "secondary" }));
       }
       return pagina(ID_TABLA, spec.name, hijos);
     },
@@ -183,7 +183,7 @@ export function escaner_de_reglas(spec: TablaSpec): NoxUiNode {
       value: "",
       scanner: config_escaneo_reglas(),
     }),
-    boton("Aplicar", { icon: "fa-bolt", variant: "secondary" }),
+    boton("Aplicar", { icon: "lightning", variant: "secondary" }),
   ]);
 }
 

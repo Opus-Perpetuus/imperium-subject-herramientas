@@ -348,7 +348,7 @@ export function spec_de_fila(fila: Record<string, unknown>): TablaSpec {
     id: texto(fila.id),
     name: texto(fila.name),
     description: texto(fila.description),
-    icono: texto(fila.icono) || "fa-table",
+    icono: texto(fila.icono) || "table",
     campos: lista(fila.campos).map(normalizar_campo),
     constantes: lista(fila.constantes).map(normalizar_constante),
     resumenes: lista(fila.resumenes).map(normalizar_resumen),

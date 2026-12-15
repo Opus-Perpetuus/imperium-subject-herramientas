@@ -56,7 +56,7 @@ export const herr_menu_promos_module = define_module({
       pageId: "herramientas.herr-menu-promos",
       path: "herr-menu-promos",
       permission: "subject.herramientas.herr-menu-promos.read",
-      icon: "fa-tags",
+      icon: "tags",
     },
   ],
 });

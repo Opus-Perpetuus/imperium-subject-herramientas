@@ -64,7 +64,7 @@ export const herr_menu_tamanos_module = define_module({
       pageId: "herramientas.herr-menu-tamanos",
       path: "herr-menu-tamanos",
       permission: "subject.herramientas.herr-menu-tamanos.read",
-      icon: "fa-ruler",
+      icon: "ruler",
     },
   ],
 });

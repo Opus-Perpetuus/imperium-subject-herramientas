@@ -202,7 +202,7 @@ export async function pagina_cerrar(data: Datos, spec: TablaSpec): Promise<NoxPa
   const hijos: NoxUiNode[] = [
     migas(["Mis tablas", HOJA], [spec.name, href_tabla(spec.id)], ["Cierres", href_cierres(spec.id)]),
   ];
-  const volver = nodo("nox.toolbar", {}, [boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "fa-arrow-left" })]);
+  const volver = nodo("nox.toolbar", {}, [boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "arrow-left" })]);
   if (!spec.cerrable) {
     hijos.push(nodo("nox.alert", { text: "Esta tabla no se cierra", description: "Actívalo en Diseñar › Ajustes («Permitir cierres»)." }), volver);
     return pagina(ID_TABLA, `Hacer cierre · ${spec.name}`, hijos);
@@ -240,7 +240,7 @@ export async function pagina_cerrar(data: Datos, spec: TablaSpec): Promise<NoxPa
       { method: "POST", action: `api://herr-tablas/${spec.id}/cerrar`, then: `${ID_TABLA}?id={id}&modo=cierre&cierre={cierre}` },
       [
         ...entradas_de_cierre(spec, { nombre: `Cierre del ${dia_legible(hoy)}`, fecha: hoy, campos: {} }),
-        boton("Cerrar y archivar", { icon: "fa-box-archive" }),
+        boton("Cerrar y archivar", { icon: "archive" }),
       ],
     ),
   );
@@ -253,8 +253,8 @@ export async function pagina_cerrar(data: Datos, spec: TablaSpec): Promise<NoxPa
   }
   hijos.push(
     nodo("nox.toolbar", {}, [
-      boton("Datos del cierre", { href: href_tabla(spec.id, { modo: "disenar", seccion: "cierre" }), icon: "fa-pen-ruler", variant: "secondary" }),
-      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "fa-arrow-left" }),
+      boton("Datos del cierre", { href: href_tabla(spec.id, { modo: "disenar", seccion: "cierre" }), icon: "rulers", variant: "secondary" }),
+      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "arrow-left" }),
     ]),
   );
   return pagina(ID_TABLA, `Hacer cierre · ${spec.name}`, hijos);
@@ -273,9 +273,9 @@ export async function pagina_cierres(data: Datos, spec: TablaSpec, identity: Kir
   hijos.push(
     nodo("nox.toolbar", {}, [
       ...(operar && spec.cerrable && sin_cerrar
-        ? [boton("Hacer cierre", { href: href_tabla(spec.id, { modo: "cerrar" }), icon: "fa-box-archive", variant: "primary" })]
+        ? [boton("Hacer cierre", { href: href_tabla(spec.id, { modo: "cerrar" }), icon: "archive", variant: "primary" })]
         : []),
-      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "fa-arrow-left" }),
+      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "arrow-left" }),
     ]),
   );
   if (!lista.length) {
@@ -334,7 +334,7 @@ export async function pagina_cierres(data: Datos, spec: TablaSpec, identity: Kir
             value: preseleccion.has(String(cab.id)),
           }),
         ),
-        boton("Comparar", { icon: "fa-code-compare" }),
+        boton("Comparar", { icon: "git-diff" }),
       ],
     ),
   );
@@ -360,7 +360,7 @@ export async function pagina_cierre(
   if (!cab) {
     hijos.push(
       nodo("nox.empty", { text: "Este cierre no existe" }, [
-        boton("Ver los cierres", { href: href_cierres(spec.id), icon: "fa-box-archive" }),
+        boton("Ver los cierres", { href: href_cierres(spec.id), icon: "archive" }),
       ]),
     );
     return pagina(ID_TABLA, `Cierre · ${spec.name}`, hijos);
@@ -384,10 +384,10 @@ export async function pagina_cierre(
     nodo("nox.toolbar", {}, [
       boton("Comparar con lo actual", {
         href: href_tabla(spec.id, { modo: "comparar", c: String(cab.id), actual: "1" }),
-        icon: "fa-code-compare",
+        icon: "git-diff",
         variant: "primary",
       }),
-      boton("Todos los cierres", { href: href_cierres(spec.id), icon: "fa-box-archive" }),
+      boton("Todos los cierres", { href: href_cierres(spec.id), icon: "archive" }),
     ]),
     // view-list como «Ver tabla»; el buscador + tabla + paginador de antes queda de respaldo.
     view_list_de_tabla(
@@ -412,7 +412,7 @@ export async function pagina_cierre(
           action: `api://herr-tablas/${spec.id}/cierres/${cab.id}`,
           then: `${ID_TABLA}?id={id}&modo=cierre&cierre={cierre}&v={v}`,
         },
-        [...entradas_de_cierre(spec, { nombre, fecha: texto(cab.fecha), campos }), boton("Guardar cambios", { icon: "fa-floppy-disk" })],
+        [...entradas_de_cierre(spec, { nombre, fecha: texto(cab.fecha), campos }), boton("Guardar cambios", { icon: "floppy" })],
       ),
     ]),
   );
@@ -445,7 +445,7 @@ export async function pagina_comparar(data: Datos, spec: TablaSpec, params: URLS
   if (cabs.length + (actual ? 1 : 0) < 2) {
     hijos.push(
       nodo("nox.alert", { text: "Elige al menos dos", description: "Dos cierres, o un cierre y lo que llevas sin cerrar." }),
-      nodo("nox.toolbar", {}, [boton("Ver los cierres", { href: href_cierres(spec.id), icon: "fa-box-archive" })]),
+      nodo("nox.toolbar", {}, [boton("Ver los cierres", { href: href_cierres(spec.id), icon: "archive" })]),
     );
     return pagina(ID_TABLA, `Comparar · ${spec.name}`, hijos);
   }
@@ -534,7 +534,7 @@ export async function pagina_comparar(data: Datos, spec: TablaSpec, params: URLS
               ],
               value: medir?.clave ?? CONTAR,
             }),
-            boton("Desglosar", { icon: "fa-layer-group" }),
+            boton("Desglosar", { icon: "layers" }),
           ],
         ),
       ]),
@@ -542,8 +542,8 @@ export async function pagina_comparar(data: Datos, spec: TablaSpec, params: URLS
   }
   hijos.push(
     nodo("nox.toolbar", {}, [
-      boton("Todos los cierres", { href: href_cierres(spec.id), icon: "fa-box-archive" }),
-      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "fa-arrow-left" }),
+      boton("Todos los cierres", { href: href_cierres(spec.id), icon: "archive" }),
+      boton("Volver a la tabla", { href: href_tabla(spec.id), icon: "arrow-left" }),
     ]),
   );
   return pagina(ID_TABLA, `Comparar · ${spec.name}`, hijos);

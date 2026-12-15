@@ -112,7 +112,7 @@ async function pagina_jornada(args: KirletPageBuildArgs): Promise<NoxPageDescrip
         ? [boton("Terminar jornada", `herr-jornadas/${id}/terminar`, { confirm: "¿Terminar la jornada? Se entregan los cobros pendientes.", variant: "primary" })]
         : []),
       ...iniciar,
-      ir("Ver liquidación", `/internal/herr-liquidacion?jornada=${encodeURIComponent(id)}`, "fa-cash-register"),
+      ir("Ver liquidación", `/internal/herr-liquidacion?jornada=${encodeURIComponent(id)}`, "cash-register"),
     ]),
   ]);
 }

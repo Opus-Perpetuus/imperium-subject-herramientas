@@ -13,12 +13,12 @@ import type { KirletManifestLeaf, KirletModuleDef } from "@opus-perpetuus/imperi
 export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-inicio": {
     "kind": "page",
-    "icon": "fa-toolbox"
+    "icon": "toolbox"
   },
   "herramientas.herr-tablas": {
     "kind": "crud",
     "appBase": "herr-tablas",
-    "icon": "fa-table-list",
+    "icon": "view-list",
     "listHeaders": {
       "es": {
         "name": "Nombre",
@@ -40,12 +40,12 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   },
   "herramientas.herr-tabla": {
     "kind": "page",
-    "icon": "fa-table"
+    "icon": "table"
   },
   "herramientas.herr-registros": {
     "kind": "crud",
     "appBase": "herr-registros",
-    "icon": "fa-list-ol",
+    "icon": "list-ol",
     "listHeaders": {
       "es": {
         "foto": "Foto",
@@ -65,13 +65,13 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   },
   "herramientas.herr-registro": {
     "kind": "page",
-    "icon": "fa-pen-to-square",
+    "icon": "pencil-square",
     "permission": "subject.herramientas.herr-registros.read"
   },
   "herramientas.herr-cierres": {
     "kind": "crud",
     "appBase": "herr-cierres",
-    "icon": "fa-box-archive",
+    "icon": "archive",
     "listHeaders": {
       "es": {
         "name": "Registro",
@@ -92,7 +92,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-jornadas": {
     "kind": "crud",
     "appBase": "herr-jornadas",
-    "icon": "fa-flag-checkered",
+    "icon": "flag-checkered",
     "listHeaders": {
       "es": {
         "fecha": "Fecha",
@@ -116,16 +116,16 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   },
   "herramientas.herr-jornada": {
     "kind": "page",
-    "icon": "fa-motorcycle"
+    "icon": "motorcycle"
   },
   "herramientas.herr-liquidacion": {
     "kind": "page",
-    "icon": "fa-hand-holding-dollar"
+    "icon": "cash-coin"
   },
   "herramientas.herr-pedidos": {
     "kind": "crud",
     "appBase": "herr-pedidos",
-    "icon": "fa-clipboard-check",
+    "icon": "clipboard-check",
     "listHeaders": {
       "es": {
         "orden": "N.º",
@@ -148,7 +148,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-gastos": {
     "kind": "crud",
     "appBase": "herr-gastos",
-    "icon": "fa-money-bill-wave",
+    "icon": "cash-stack",
     "listHeaders": {
       "es": {
         "fecha": "Fecha",
@@ -171,7 +171,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-caja": {
     "kind": "crud",
     "appBase": "herr-caja",
-    "icon": "fa-cash-register",
+    "icon": "cash-register",
     "listHeaders": {
       "es": {
         "fecha": "Fecha",
@@ -192,7 +192,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-menu-categorias": {
     "kind": "crud",
     "appBase": "herr-menu-categorias",
-    "icon": "fa-layer-group",
+    "icon": "layers",
     "listHeaders": {
       "es": {
         "name": "Nombre",
@@ -209,7 +209,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-menu-tamanos": {
     "kind": "crud",
     "appBase": "herr-menu-tamanos",
-    "icon": "fa-ruler",
+    "icon": "ruler",
     "listHeaders": {
       "es": {
         "name": "Nombre",
@@ -232,7 +232,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-menu-productos": {
     "kind": "crud",
     "appBase": "herr-menu-productos",
-    "icon": "fa-box-open",
+    "icon": "box-seam",
     "listHeaders": {
       "es": {
         "name": "Nombre",
@@ -251,7 +251,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-menu-extras": {
     "kind": "crud",
     "appBase": "herr-menu-extras",
-    "icon": "fa-circle-plus",
+    "icon": "plus-circle",
     "listHeaders": {
       "es": {
         "name": "Nombre",
@@ -270,7 +270,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-menu-complementos": {
     "kind": "crud",
     "appBase": "herr-menu-complementos",
-    "icon": "fa-bowl-food",
+    "icon": "bowl-food",
     "listHeaders": {
       "es": {
         "name": "Grupo",
@@ -291,7 +291,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-menu-promos": {
     "kind": "crud",
     "appBase": "herr-menu-promos",
-    "icon": "fa-percent",
+    "icon": "percent",
     "listHeaders": {
       "es": {
         "name": "Nombre",
@@ -312,7 +312,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-vehiculos": {
     "kind": "crud",
     "appBase": "herr-vehiculos",
-    "icon": "fa-car",
+    "icon": "car-front",
     "listHeaders": {
       "es": {
         "name": "Vehículo",
@@ -335,7 +335,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-domicilios": {
     "kind": "crud",
     "appBase": "herr-domicilios",
-    "icon": "fa-map-location-dot",
+    "icon": "map",
     "listHeaders": {
       "es": {
         "name": "Alias",
@@ -360,7 +360,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-etiquetas": {
     "kind": "crud",
     "appBase": "herr-etiquetas",
-    "icon": "fa-hashtag",
+    "icon": "hash",
     "listHeaders": {
       "es": {
         "name": "Nombre",
@@ -377,7 +377,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-recargas": {
     "kind": "crud",
     "appBase": "herr-recargas",
-    "icon": "fa-gas-pump",
+    "icon": "fuel-pump",
     "listHeaders": {
       "es": {
         "name": "Recarga",
@@ -402,7 +402,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-rutas": {
     "kind": "crud",
     "appBase": "herr-rutas",
-    "icon": "fa-route",
+    "icon": "signpost-split",
     "listHeaders": {
       "es": {
         "name": "Ruta",
@@ -425,7 +425,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-telefono": {
     "kind": "crud",
     "appBase": "herr-telefono",
-    "icon": "fa-phone-volume",
+    "icon": "telephone-outbound",
     "listHeaders": {
       "es": {
         "name": "Perfil",
@@ -448,7 +448,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-telefono-contactos": {
     "kind": "crud",
     "appBase": "herr-telefono/contactos",
-    "icon": "fa-address-book",
+    "icon": "person-rolodex",
     "listHeaders": {
       "es": {
         "name": "Contacto",
@@ -469,7 +469,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-telefono-llamadas": {
     "kind": "crud",
     "appBase": "herr-telefono/llamadas",
-    "icon": "fa-phone-slash",
+    "icon": "telephone-x",
     "listHeaders": {
       "es": {
         "fecha_hora": "Cuándo",
@@ -492,7 +492,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-voz": {
     "kind": "crud",
     "appBase": "herr-voz",
-    "icon": "fa-sliders",
+    "icon": "sliders",
     "listHeaders": {
       "es": {
         "name": "Perfil",
@@ -514,12 +514,12 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   },
   "herramientas.herr-asistente": {
     "kind": "page",
-    "icon": "fa-microphone-lines"
+    "icon": "mic"
   },
   "herramientas.herr-voz-bitacora": {
     "kind": "crud",
     "appBase": "herr-voz/bitacora",
-    "icon": "fa-scroll",
+    "icon": "scroll",
     "listHeaders": {
       "es": {
         "fecha_hora": "Fecha",
@@ -544,7 +544,7 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   "herramientas.herr-agenda": {
     "kind": "crud",
     "appBase": "herr-agenda",
-    "icon": "fa-calendar-days",
+    "icon": "calendar3",
     "listHeaders": {
       "es": {
         "fecha": "Fecha",
@@ -566,11 +566,11 @@ export const PAGE_LEAVES: Record<string, KirletManifestLeaf> = {
   },
   "herramientas.herr-agenda-dia": {
     "kind": "page",
-    "icon": "fa-calendar-day"
+    "icon": "calendar-day"
   },
   "herramientas.herr-utilidades": {
     "kind": "page",
-    "icon": "fa-screwdriver-wrench"
+    "icon": "tools"
   }
 };
 
